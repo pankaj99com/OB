@@ -1,0 +1,21 @@
+# Office BOX
+
+Dietician-planned, doctor-guided meals delivered in ID-tagged lunch boxes, with a cooking video for every batch, a health portal, payments, SMS/WhatsApp updates and a delivery-partner app.
+
+| Folder | What's inside |
+|--------|---------------|
+| [app/](./app/) | The working web + mobile (PWA) app – see [app/README.md](./app/README.md) to run it |
+| [design/](./design/) | Clickable HTML design mockup (`design/index.html`) and HD screenshots |
+| [video-src/](./video-src/) | Scripts that render the kitchen batch videos and the narrated journeys walkthrough |
+| `Office_BOX_Journeys_Walkthrough_720p.mp4` | 8-minute narrated walkthrough of every journey |
+
+## Quick start
+
+```powershell
+cd app
+npm install
+npm start        # http://localhost:3000  (demo logins in app/README.md, password demo123)
+npm test
+```
+
+The full-HD walkthrough (362 MB) is not in the repository because it is over GitHub's 100 MB file limit. Regenerate it with `video-src/walkthrough` (`python voice.py` then `python render.py`).

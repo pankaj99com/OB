@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office BOX – Web &amp; Mobile Design Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#008080; --teal-d:#004F55; --teal-l:#e6f4f4; --orange:#F28C28; --orange-l:#fff1e3;
+  --ink:#1d2b2e; --muted:#5d6f72; --bg:#f6faf9; --card:#fff; --line:#e3ecec;
+  --r:18px; --sh:0 10px 30px rgba(0,79,85,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#dfe9e8}
+img{display:block;max-width:100%}
+.showcase-h{max-width:1440px;margin:48px auto 18px;padding:0 24px;display:flex;align-items:center;gap:14px}
+.showcase-h h2{font-size:26px;color:var(--teal-d)}
+.showcase-h span{background:var(--orange);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:99px;letter-spacing:1px}
+.browser{max-width:1440px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.18)}
+.browser-bar{background:#eef2f2;padding:12px 16px;display:flex;align-items:center;gap:8px}
+.browser-bar i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.browser-bar .url{margin-left:16px;background:#fff;border-radius:8px;padding:6px 14px;font-size:13px;color:var(--muted);flex:1;max-width:520px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:13px 26px;font:600 15px Poppins,sans-serif;cursor:pointer;text-decoration:none}
+.btn-o{background:var(--orange);color:#fff;box-shadow:0 8px 20px rgba(242,140,40,.35)}
+.btn-t{background:var(--teal);color:#fff}
+.btn-w{background:#fff;color:var(--teal-d);border:2px solid var(--teal)}
+.chip{display:inline-block;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:600}
+.chip-t{background:var(--teal-l);color:var(--teal-d)}
+.chip-o{background:var(--orange-l);color:#b85e08}
+
+/* ---------- WEB LANDING ---------- */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 56px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:52px;height:52px}
+.brand b{font-size:22px;letter-spacing:1px;color:var(--teal-d);line-height:1}
+.brand small{display:block;font-size:11px;color:var(--orange);font-weight:600;letter-spacing:1.5px}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:15px;font-weight:500}
+.nav ul li{color:var(--muted)} .nav ul li.on{color:var(--teal);font-weight:700}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;min-height:620px;background:linear-gradient(120deg,#004F55 0%,#007373 55%,#008080 100%);color:#fff;position:relative;overflow:hidden}
+.hero-l{padding:72px 56px;position:relative;z-index:2}
+.hero-l .kick{font-size:13px;letter-spacing:3px;font-weight:600;color:#ffd2a3}
+.hero-l h1{font-size:50px;line-height:1.08;margin:18px 0;font-weight:800}
+.hero-l h1 em{font-family:"Playfair Display",serif;color:var(--orange);font-weight:600}
+.hero-l p{font-size:17px;opacity:.9;max-width:520px;line-height:1.6}
+.conds{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 32px}
+.conds span{border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:500}
+.hero-r{position:relative}
+.hero-r img{width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.hero-r::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#007373 0%,rgba(0,115,115,0) 22%);z-index:1}
+.float{position:absolute;z-index:2;background:#fff;color:var(--ink);border-radius:16px;padding:14px 18px;box-shadow:var(--sh);display:flex;align-items:center;gap:12px;font-size:13px}
+.float b{display:block;font-size:15px;color:var(--teal-d)}
+.float .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;margin:-48px 56px 0;position:relative;z-index:3;border-radius:20px;box-shadow:var(--sh)}
+.stats div{padding:26px 30px;border-right:1px solid var(--line)} .stats div:last-child{border:0}
+.stats b{font-size:38px;color:var(--teal);font-weight:800} .stats span{display:block;font-size:14px;color:var(--muted)}
+.sec{padding:80px 56px}
+.sec-h{text-align:center;max-width:720px;margin:0 auto 44px}
+.sec-h .kick{color:var(--orange);font-weight:700;letter-spacing:2px;font-size:13px}
+.sec-h h2{font-size:38px;color:var(--teal-d);margin:8px 0}
+.sec-h p{color:var(--muted)}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.cat{background:#fff;border-radius:22px;overflow:hidden;box-shadow:var(--sh);border:1px solid var(--line)}
+.cat .im{height:230px;overflow:hidden;position:relative}
+.cat .im img{width:100%;height:100%;object-fit:cover;object-position:65% 72%}
+.cat .im .chip{position:absolute;top:14px;left:14px;background:#fff;color:var(--teal-d)}
+.cat .bd{padding:20px 22px}
+.cat h3{font-size:19px;color:var(--teal-d)}
+.cat p{font-size:14px;color:var(--muted);margin:6px 0 14px}
+.cat .row{display:flex;justify-content:space-between;align-items:center}
+.cat .row a{color:var(--orange);font-weight:700;font-size:14px;text-decoration:none}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+.step{background:#fff;border-radius:20px;padding:30px 24px;text-align:center;box-shadow:var(--sh);position:relative}
+.step .n{width:64px;height:64px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;font-size:28px;background:var(--teal-l)}
+.step:nth-child(even) .n{background:var(--orange-l)}
+.step h4{color:var(--teal-d);font-size:17px}
+.step p{font-size:13px;color:var(--muted);margin-top:6px}
+.step::after{content:"→";position:absolute;right:-18px;top:50px;color:var(--orange);font-size:24px;font-weight:800}
+.step:last-child::after{display:none}
+.trust{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+.trust .pic{border-radius:26px;overflow:hidden;position:relative;box-shadow:var(--sh)}
+.trust .pic img{height:460px;width:100%;object-fit:cover}
+.rec{position:absolute;top:18px;left:18px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:6px 12px;border-radius:8px;display:flex;align-items:center;gap:6px}
+.rec i{width:9px;height:9px;border-radius:50%;background:#ff3b3b;display:inline-block}
+.play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:30px;color:var(--teal)}
+.feat{display:flex;gap:16px;margin-bottom:22px}
+.feat .ic{flex:0 0 54px;height:54px;border-radius:16px;background:var(--teal-l);display:grid;place-items:center;font-size:24px}
+.feat h4{color:var(--teal-d)} .feat p{font-size:14px;color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:stretch}
+.plan{background:#fff;border-radius:24px;padding:34px 30px;border:2px solid var(--line);position:relative}
+.plan.pop{border-color:var(--teal);background:linear-gradient(180deg,#fff, #f0fafa);transform:translateY(-10px);box-shadow:var(--sh)}
+.plan .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--orange);color:#fff;font-size:12px;font-weight:700;padding:5px 14px;border-radius:99px}
+.plan h3{color:var(--teal-d);font-size:22px}
+.plan .pr{font-size:15px;color:var(--muted);margin:10px 0 18px}
+.plan .pr b{font-size:34px;color:var(--ink)}
+.plan ul{list-style:none;font-size:14px;margin-bottom:24px}
+.plan li{padding:7px 0;border-bottom:1px dashed var(--line)}
+.plan li::before{content:"✓ ";color:var(--teal);font-weight:800}
+.cta{margin:0 56px 60px;border-radius:28px;background:linear-gradient(110deg,#F28C28,#f6a552);color:#fff;padding:46px 56px;display:flex;justify-content:space-between;align-items:center}
+.cta h3{font-size:30px}
+.flow{display:flex;gap:10px;margin-top:14px;font-weight:600;font-size:14px;flex-wrap:wrap}
+.flow span{background:rgba(255,255,255,.22);padding:7px 14px;border-radius:99px}
+footer{background:var(--teal-d);color:#cfe3e3;padding:40px 56px;display:flex;justify-content:space-between;font-size:13px;gap:40px}
+footer .disc{max-width:640px;opacity:.85}
+
+/* ---------- PORTAL DASHBOARD ---------- */
+.portal{display:grid;grid-template-columns:250px 1fr;background:var(--bg);min-height:860px}
+.side{background:var(--teal-d);color:#cfe3e3;padding:24px 18px}
+.side .brand b{color:#fff}
+.side nav{margin-top:34px}
+.side nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;font-size:14px;color:#cfe3e3;text-decoration:none;margin-bottom:4px}
+.side nav a.on{background:var(--teal);color:#fff;font-weight:600}
+.side .help{margin-top:40px;background:rgba(255,255,255,.08);border-radius:16px;padding:18px;font-size:13px}
+.main{padding:28px 36px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.top h2{color:var(--teal-d);font-size:26px}
+.top p{color:var(--muted);font-size:14px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+.card{background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 4px 18px rgba(0,79,85,.06);border:1px solid var(--line)}
+.card h4{color:var(--teal-d);font-size:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.card h4 small{font-size:12px;color:var(--orange);font-weight:600}
+.kpi b{font-size:30px;color:var(--ink)} .kpi span{font-size:13px;color:var(--muted)}
+.kpi .d{font-size:12px;font-weight:700;color:#1b9e5a}
+.meal{display:flex;gap:18px}
+.meal img{width:210px;height:150px;object-fit:cover;border-radius:14px;object-position:70% 50%}
+.idtag{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;padding:6px 12px;border-radius:8px;font-weight:700;font-size:13px;margin:8px 0}
+.tl{display:flex;justify-content:space-between;margin-top:16px;position:relative}
+.tl::before{content:"";position:absolute;top:13px;left:14px;right:14px;height:3px;background:var(--line)}
+.tl::after{content:"";position:absolute;top:13px;left:14px;width:62%;height:3px;background:var(--teal)}
+.tl div{position:relative;z-index:1;text-align:center;font-size:11px;color:var(--muted);width:80px}
+.tl i{width:28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;margin:0 auto 6px;font-style:normal;color:#fff;font-size:13px}
+.tl .ok i{background:var(--teal)} .tl .now i{background:var(--orange);box-shadow:0 0 0 5px var(--orange-l)}
+.rep{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+.rep .f{width:38px;height:44px;border-radius:8px;background:#ffe9e6;color:#d0402b;display:grid;place-items:center;font-weight:800;font-size:11px}
+.rep div{flex:1} .rep b{display:block;font-size:14px}
+.drop{border:2px dashed var(--teal);border-radius:14px;padding:18px;text-align:center;font-size:13px;color:var(--muted);background:#f5fbfb;margin-top:12px}
+.chat .m{padding:10px 14px;border-radius:14px;font-size:13px;margin-bottom:10px;max-width:85%}
+.chat .them{background:var(--teal-l)} .chat .me{background:var(--orange-l);margin-left:auto}
+.dt{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.dt .p{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#00a0a0,#004F55);color:#fff;display:grid;place-items:center;font-weight:700}
+.vid{position:relative;border-radius:14px;overflow:hidden}
+.vid img{height:150px;width:100%;object-fit:cover}
+.vid .play{width:54px;height:54px;font-size:20px}
+
+/* ---------- MOBILE ---------- */
+.phones{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:36px;padding:10px 24px 60px;justify-items:center}
+.phone{width:320px;height:680px;background:#111;border-radius:46px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.25);position:relative}
+.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#111;border-radius:20px;z-index:9}
+.scr{width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--bg);position:relative;font-size:13px}
+.sb{height:44px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 24px 6px;font-size:12px;font-weight:600}
+.ph-cap{text-align:center;margin-top:14px;font-weight:600;color:var(--teal-d);font-size:14px}
+.tabbar{position:absolute;bottom:0;left:0;right:0;height:70px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding-bottom:8px}
+.tabbar div{text-align:center;font-size:10px;color:var(--muted)} .tabbar div b{display:block;font-size:19px;font-weight:400}
+.tabbar .on{color:var(--teal);font-weight:700}
+.tabbar .fab{width:52px;height:52px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:24px;margin-top:-30px;box-shadow:0 8px 18px rgba(242,140,40,.45)}
+.pad{padding:6px 18px}
+.m-h{display:flex;justify-content:space-between;align-items:center}
+.m-h h3{font-size:19px;color:var(--teal-d)}
+.mcard{background:#fff;border-radius:18px;padding:14px;box-shadow:0 4px 14px rgba(0,79,85,.07);margin-top:12px}
+.sp{background:linear-gradient(160deg,#004F55,#008080);height:100%;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;padding:60px 26px 30px}
+.sp img.lg{width:120px;height:120px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.3))}
+.sp h2{font-size:28px;margin-top:16px;letter-spacing:2px}
+.sp p{opacity:.85;font-size:13px}
+.sp .food{width:250px;height:250px;border-radius:50%;object-fit:cover;object-position:70% 50%;border:6px solid rgba(255,255,255,.2);margin:22px 0}
+.dots{display:flex;gap:6px;margin:6px 0 18px} .dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.4)} .dots i.on{width:22px;background:var(--orange)}
+.hcats{display:flex;gap:10px;overflow:hidden;margin-top:12px}
+.hcats div{flex:0 0 74px;text-align:center;font-size:10.5px;font-weight:600;color:var(--teal-d)}
+.hcats img{width:64px;height:64px;border-radius:18px;object-fit:cover;margin:0 auto 5px;border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.mhero{border-radius:20px;overflow:hidden;position:relative;height:150px;margin-top:12px}
+.mhero img{width:100%;height:100%;object-fit:cover;object-position:75% 50%}
+.mhero .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,79,85,.95),rgba(0,79,85,.1));color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:center}
+.mhero b{font-size:17px} .mhero small{opacity:.85}
+.prog{height:7px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px} .prog i{display:block;height:100%;background:var(--teal);border-radius:9px}
+.det-img{height:290px;position:relative}
+.det-img img{width:100%;height:100%;object-fit:cover}
+.det-img .bk{position:absolute;top:48px;left:16px;width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700}
+.det{background:#fff;border-radius:28px 28px 0 0;margin-top:-28px;position:relative;padding:20px 18px;height:400px}
+.nut{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.nut div{background:var(--teal-l);border-radius:12px;padding:8px 4px;text-align:center;font-size:10px;color:var(--muted)}
+.nut b{display:block;font-size:15px;color:var(--teal-d)}
+.mbtn{position:absolute;left:18px;right:18px;bottom:22px;text-align:center;justify-content:center}
+.map{height:300px;position:relative;background:#e8f0ee;overflow:hidden}
+.map svg{position:absolute;inset:0}
+.track{background:#fff;border-radius:26px 26px 0 0;margin-top:-26px;position:relative;padding:18px;height:400px}
+.vs{display:flex;flex-direction:column;gap:0;margin-top:12px}
+.vs>div{display:flex;gap:12px;padding-bottom:10px;position:relative}
+.vs>div::before{content:"";position:absolute;left:10px;top:22px;bottom:0;width:2px;background:var(--line)}
+.vs>div:last-child::before{display:none}
+.vs i{flex:0 0 22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:11px;display:grid;place-items:center;font-style:normal;z-index:1}
+.vs .pend i{background:var(--line)}
+.vs small{display:block;color:var(--muted);font-size:11px}
+.chart{width:100%;height:120px}
+</style>
+</head>
+<body>
+
+<!-- ================= 1. WEB LANDING ================= -->
+<div class="showcase-h" id="web"><span>WEB</span><h2>1 · Website – Landing Page (Desktop 1440px)</h2></div>
+<div class="browser">
+  <div class="browser-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">🔒 www.officebox.in</div></div>
+
+  <div class="nav">
+    <div class="brand"><img src="assets/logo-badge.svg" alt="Office BOX"><div><b>OFFICE BOX</b><small>EAT RIGHT · LIVE LIGHT</small></div></div>
+    <ul><li class="on">Home</li><li>Menus</li><li>How it Works</li><li>Plans</li><li>Health Portal</li><li>For Doctors</li></ul>
+    <div style="display:flex;gap:12px"><a class="btn btn-w" style="padding:10px 22px">Log in</a><a class="btn btn-o" style="padding:10px 22px">Upload Report</a></div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-l">
+      <div class="kick">DIETICIAN PLANNED · DOCTOR GUIDED · DELIVERED FRESH</div>
+      <h1>Eat Right For<br><em>Your Report.</em><br>Live Light Every Day.</h1>
+      <p>Doctor-guided Indian meals for people managing blood sugar, cholesterol, thyroid and more — cooked on camera, packed in your own ID-tagged lunch box, delivered to your desk.</p>
+      <div class="conds"><span>Diabetes</span><span>Cholesterol</span><span>Thyroid</span><span>BP</span><span>PCOS</span><span>Fatty Liver</span><span>Gut</span><span>Weight</span><span>Senior Care</span></div>
+      <div style="display:flex;gap:14px"><a class="btn btn-o">📄 Upload Lab Report – Free Plan</a><a class="btn" style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)">▶ Watch Kitchen Live</a></div>
+    </div>
+    <div class="hero-r">
+      <img src="assets/millet-thali.jpg" alt="Millet thali lunch box">
+      <div class="float" style="left:40px;bottom:120px"><div class="ic" style="background:var(--orange-l)">🏷️</div><div><b>Box ID: OB-2471-A</b>Packed 09:42 · QA signed</div></div>
+      <div class="float" style="right:36px;top:40px"><div class="ic" style="background:var(--teal-l)">👩‍⚕️</div><div><b>Dt. Priya Sharma</b>Your dedicated dietician</div></div>
+    </div>
+  </section>
+  <div class="stats">
+    <div><b>16+</b><span>Health-condition menus</span></div>
+    <div><b>2</b><span>Free ID-tagged lunch boxes</span></div>
+    <div><b>100%</b><span>Batches video-recorded</span></div>
+    <div><b>3</b><span>Flexible subscription models</span></div>
+  </div>
+
+  <section class="sec">
+    <div class="sec-h"><div class="kick">MENU LIBRARY</div><h2>Curated For Your Condition</h2><p>Every dish is tagged by a registered dietician. Final portions, salt and oil are set from your lab report.</p></div>
+    <div class="cat-grid">
+      <div class="cat"><div class="im"><img src="assets/diabetes-lowgi.jpg" alt=""><span class="chip">🩸 Blood Sugar</span></div><div class="bd"><h3>Blood Sugar Friendly</h3><p>Foxtail millet khichdi, methi sabzi, sprouts & raita. Low GI, high fibre.</p><div class="row"><span class="chip chip-t">Low GI · 480 kcal</span><a>View menu →</a></div></div></div>
+      <div class="cat"><div class="im"><img src="assets/heart-salmon.jpg" alt=""><span class="chip">❤️ Cholesterol</span></div><div class="bd"><h3>Heart / Cholesterol Friendly</h3><p>Grilled fish, oats, walnuts & greens. Omega-3 and soluble fibre.</p><div class="row"><span class="chip chip-t">Omega-3 · 510 kcal</span><a>View menu →</a></div></div></div>
+      <div class="cat"><div class="im"><img src="assets/pcos-bowl.jpg" alt=""><span class="chip">🌸 PCOS</span></div><div class="bd"><h3>PCOS & Weight Management</h3><p>Quinoa chickpea bowl, seeds, Greek yoghurt. Protein at every meal.</p><div class="row"><span class="chip chip-t">High Protein · 450 kcal</span><a>View menu →</a></div></div></div>
+      <div class="cat"><div class="im"><img src="assets/gut-liver.jpg" alt=""><span class="chip">🌿 Gut & Liver</span></div><div class="bd"><h3>Gut Health & Fatty Liver</h3><p>Steamed idli, sambar, turmeric soup, curd & papaya. Light and easy.</p><div class="row"><span class="chip chip-t">Probiotic · 420 kcal</span><a>View menu →</a></div></div></div>
+      <div class="cat"><div class="im"><img src="assets/senior-meal.jpg" alt=""><span class="chip">👵 Senior Care</span></div><div class="bd"><h3>Senior Citizens</h3><p>Moong dal khichdi, curd, soft vegetables. Low salt, easy to digest.</p><div class="row"><span class="chip chip-t">Low Salt · 400 kcal</span><a>View menu →</a></div></div></div>
+      <div class="cat"><div class="im"><img src="assets/millet-thali.jpg" alt="" style="object-position:75% 50%"><span class="chip">🥗 Vegetarian</span></div><div class="bd"><h3>Vegetarian Millet Thali</h3><p>Millets, dal, grilled paneer, seasonal veggies & fresh salad.</p><div class="row"><span class="chip chip-t">22g Protein · 520 kcal</span><a>View menu →</a></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--bg)">
+    <div class="sec-h"><div class="kick">HOW IT WORKS</div><h2>From Lab Report To Lunch Box</h2></div>
+    <div class="steps">
+      <div class="step"><div class="n">📄</div><h4>1. Upload Report</h4><p>Blood sugar, lipid & thyroid reports – PDF or photo.</p></div>
+      <div class="step"><div class="n">👩‍⚕️</div><h4>2. Talk To Dietician</h4><p>Your named dietician builds a plan around your results.</p></div>
+      <div class="step"><div class="n">🏷️</div><h4>3. Get Your ID Box</h4><p>Two complimentary lunch boxes printed with your member ID.</p></div>
+      <div class="step"><div class="n">🚚</div><h4>4. Fresh Meal At Door</h4><p>Cooked on camera, QA-checked, scanned at your door.</p></div>
+    </div>
+  </section>
+
+  <section class="sec trust">
+    <div class="pic"><img src="assets/gut-liver.jpg" alt=""><div class="rec"><i></i> REC · Batch #B-1219-03 · 07:14 IST</div><div class="play">▶</div></div>
+    <div>
+      <div class="kick" style="color:var(--orange);font-weight:700;letter-spacing:2px;font-size:13px">TRUST YOU CAN SEE</div>
+      <h2 style="font-size:36px;color:var(--teal-d);margin:8px 0 26px">Every Batch On Camera. Every Box Tagged.</h2>
+      <div class="feat"><div class="ic">🎥</div><div><h4>Video of every cooking batch</h4><p>Watch the exact batch your meal was cooked in, linked to ingredient lots and QA sign-off.</p></div></div>
+      <div class="feat"><div class="ic">🏷️</div><div><h4>Two ID-tagged lunch boxes</h4><p>Scanned at dispatch and drop-off — the right meal reaches the right person, every time.</p></div></div>
+      <div class="feat"><div class="ic">🛡️</div><div><h4>FSSAI licensed, food-grade kitchen</h4><p>HACCP-style hygiene controls and daily portion weighing.</p></div></div>
+      <div class="feat"><div class="ic">🔐</div><div><h4>Your health data, encrypted</h4><p>Only you and your assigned dietician can see your reports. Every access is audited.</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--bg)">
+    <div class="sec-h"><div class="kick">SUBSCRIPTION MODELS</div><h2>Choose How You Eat</h2><p>All prices include 5% GST. Monthly plans cover a full month of lunches (Mon–Sat).</p></div>
+    <div class="plans">
+      <div class="plan"><h3>Choose Your Meals</h3><div class="pr"><b>₹400–600</b> / meal</div><ul><li>Pick each meal from dietician-tagged menu</li><li>Great for changing schedules</li><li>2 free ID lunch boxes</li><li>Batch video access</li></ul><a class="btn btn-w" style="width:100%;justify-content:center">Start Choosing</a></div>
+      <div class="plan pop"><div class="tag">MOST POPULAR</div><h3>Dietician Monthly Plan</h3><div class="pr"><b>₹11,999</b> / month</div><ul><li>Full month planned around your lab report</li><li>Dedicated dietician + monthly consult</li><li>Progress charts in Health Portal</li><li>2 free ID lunch boxes</li><li>Batch video access</li></ul><a class="btn btn-o" style="width:100%;justify-content:center">Get My Plan</a></div>
+      <div class="plan"><h3>Hybrid</h3><div class="pr"><b>₹12,999</b> / month</div><ul><li>Dietician plan as the base</li><li>Approved swaps on chosen days</li><li>Structure with flexibility</li><li>2 free ID lunch boxes</li></ul><a class="btn btn-w" style="width:100%;justify-content:center">Try Hybrid</a></div>
+    </div>
+  </section>
+
+  <div class="cta" style="margin-top:60px">
+    <div><h3>Start Today – Your First Plan Is On Us</h3><div class="flow"><span>📄 Upload Report</span><span>→</span><span>👩‍⚕️ Talk to Dietician</span><span>→</span><span>🏷️ Get ID Box</span><span>→</span><span>🍱 Fresh Meal at Door</span></div></div>
+    <a class="btn" style="background:#fff;color:var(--orange)">Get Started →</a>
+  </div>
+  <footer>
+    <div class="brand"><img src="assets/logo-badge.svg" alt=""><div><b style="color:#fff">OFFICE BOX</b><small>EAT RIGHT · LIVE LIGHT</small></div></div>
+    <div class="disc"><b>Medical disclaimer:</b> Office BOX provides dietary support only and does not replace medication or your doctor's care. Do not stop or change medicine based on a food plan. Kidney, pregnancy, children and complex conditions need doctor clearance first. · FSSAI Lic. No. XXXXXXXXXXXXXX</div>
+  </footer>
+</div>
+
+<!-- ================= 2. PORTAL DASHBOARD ================= -->
+<div class="showcase-h" id="portal"><span>WEB</span><h2>2 · Member Health Portal – Dashboard</h2></div>
+<div class="browser">
+  <div class="browser-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">🔒 portal.officebox.in/dashboard</div></div>
+  <div class="portal">
+    <aside class="side">
+      <div class="brand"><img src="assets/logo-badge.svg" alt=""><div><b>OFFICE BOX</b><small>HEALTH PORTAL</small></div></div>
+      <nav>
+        <a class="on">🏠 Dashboard</a><a>🍱 My Meals</a><a>📄 Lab Reports</a><a>📈 Progress</a><a>👩‍⚕️ My Dietician</a><a>🎥 Batch Videos</a><a>🏷️ Lunch Box IDs</a><a>💳 Subscription</a><a>⚙️ Settings</a>
+      </nav>
+      <div class="help">🛟 <b style="color:#fff">Need help?</b><br>Chat with support 7am – 9pm IST</div>
+    </aside>
+    <div class="main">
+      <div class="top">
+        <div><h2>Good morning, Rahul 👋</h2><p>Thursday, 19 Dec · Plan: Blood Sugar Friendly · Dietician Monthly</p></div>
+        <div style="display:flex;gap:14px;align-items:center"><a class="btn btn-o" style="padding:10px 20px">＋ Upload Report</a><div class="av">RK</div></div>
+      </div>
+      <div class="grid">
+        <div class="card kpi" style="grid-column:span 3"><span>HbA1c</span><br><b>6.8%</b> <span class="d">▼ 0.6</span><div class="prog"><i style="width:68%"></i></div></div>
+        <div class="card kpi" style="grid-column:span 3"><span>Fasting Sugar</span><br><b>112</b> <span>mg/dL</span> <span class="d">▼ 18</span><div class="prog"><i style="width:55%"></i></div></div>
+        <div class="card kpi" style="grid-column:span 3"><span>LDL Cholesterol</span><br><b>118</b> <span>mg/dL</span> <span class="d">▼ 22</span><div class="prog"><i style="width:60%;background:var(--orange)"></i></div></div>
+        <div class="card kpi" style="grid-column:span 3"><span>Meals delivered</span><br><b>42</b> <span>/ 60 this plan</span><div class="prog"><i style="width:70%"></i></div></div>
+
+        <div class="card" style="grid-column:span 7">
+          <h4>Today's Lunch <small>Arriving 12:45 PM</small></h4>
+          <div class="meal">
+            <img src="assets/diabetes-lowgi.jpg" alt="">
+            <div style="flex:1">
+              <b style="font-size:18px;color:var(--teal-d)">Foxtail Millet Khichdi Box</b>
+              <p style="font-size:13px;color:var(--muted)">Methi sabzi · Sprouts salad · Cucumber raita</p>
+              <div class="idtag">🏷️ BOX ID: OB-2471-A</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip chip-t">480 kcal</span><span class="chip chip-t">Low GI</span><span class="chip chip-t">18g Protein</span><span class="chip chip-o">Dietician approved</span></div>
+            </div>
+          </div>
+          <div class="tl">
+            <div class="ok"><i>✓</i>Cooked<br>07:14</div><div class="ok"><i>✓</i>QA Check<br>08:50</div><div class="ok"><i>✓</i>Packed<br>09:42</div><div class="now"><i>🚚</i>Out for delivery</div><div><i></i>Delivered</div>
+          </div>
+        </div>
+        <div class="card" style="grid-column:span 5">
+          <h4>Batch Video <small>#B-1219-03</small></h4>
+          <div class="vid"><img src="assets/gut-liver.jpg" alt=""><div class="rec"><i></i> REC 07:14</div><div class="play">▶</div></div>
+          <p style="font-size:12px;color:var(--muted);margin-top:10px">Ingredient lot L-8841 · QA sign-off by Anil (Kitchen Lead) · 12 min</p>
+        </div>
+
+        <div class="card" style="grid-column:span 5">
+          <h4>HbA1c Trend <small>Last 6 months</small></h4>
+          <svg class="chart" viewBox="0 0 400 120" preserveAspectRatio="none">
+            <defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#008080" stop-opacity=".35"/><stop offset="1" stop-color="#008080" stop-opacity="0"/></linearGradient></defs>
+            <line x1="0" y1="60" x2="400" y2="60" stroke="#F28C28" stroke-dasharray="5 5"/>
+            <path d="M0 20 L80 28 L160 40 L240 52 L320 62 L400 70 L400 120 L0 120Z" fill="url(#ar)"/>
+            <path d="M0 20 L80 28 L160 40 L240 52 L320 62 L400 70" fill="none" stroke="#008080" stroke-width="3"/>
+            <g fill="#fff" stroke="#008080" stroke-width="3"><circle cx="80" cy="28" r="5"/><circle cx="160" cy="40" r="5"/><circle cx="240" cy="52" r="5"/><circle cx="320" cy="62" r="5"/><circle cx="395" cy="70" r="5"/></g>
+          </svg>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+        </div>
+        <div class="card" style="grid-column:span 4">
+          <h4>Lab Reports <small>View all</small></h4>
+          <div class="rep"><span class="f">PDF</span><div><b>HbA1c + Lipid Profile</b>12 Dec 2026 · Reviewed ✓</div></div>
+          <div class="rep"><span class="f">PDF</span><div><b>Thyroid Panel (TSH)</b>04 Nov 2026 · Reviewed ✓</div></div>
+          <div class="drop">⬆️ Drag & drop PDF / image<br><small>Max 10 MB · virus-scanned</small></div>
+        </div>
+        <div class="card chat" style="grid-column:span 3">
+          <h4>My Dietician</h4>
+          <div class="dt"><div class="p">PS</div><div><b style="font-size:14px">Dt. Priya Sharma</b><br><small style="color:#1b9e5a">● Online</small></div></div>
+          <div class="m them">Great progress on HbA1c! Adding ragi breakfast from Monday 🌾</div>
+          <div class="m me">Thanks! Can I swap Friday lunch?</div>
+          <a class="btn btn-t" style="padding:8px 16px;font-size:13px;width:100%;justify-content:center">📅 Book Consult</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 3. MOBILE APP ================= -->
+<div class="showcase-h" id="mobile"><span>MOBILE</span><h2>3 · Mobile App – iOS &amp; Android</h2></div>
+<div class="phones">
+
+  <!-- Splash / Onboarding -->
+  <div><div class="phone"><div class="scr"><div class="sp">
+    <img class="lg" src="assets/logo-badge.svg" alt="">
+    <h2>OFFICE BOX</h2><p>Eat Right For Your Report.<br>Live Light Every Day.</p>
+    <img class="food" src="assets/millet-thali.jpg" alt="">
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+    <a class="btn btn-o" style="width:100%;justify-content:center">Get Started</a>
+    <p style="margin-top:14px">Already a member? <b style="color:var(--orange)">Log in</b></p>
+  </div></div></div><div class="ph-cap">Welcome / Onboarding</div></div>
+
+  <!-- Home -->
+  <div><div class="phone"><div class="scr">
+    <div class="sb"><span>9:41</span><span>📶 🔋</span></div>
+    <div class="pad">
+      <div class="m-h"><div><small style="color:var(--muted)">Good morning</small><h3>Rahul 👋</h3></div><div class="av" style="width:38px;height:38px;font-size:13px">RK</div></div>
+      <div class="mhero"><img src="assets/diabetes-lowgi.jpg" alt=""><div class="ov"><small>TODAY'S LUNCH · 12:45 PM</small><b>Foxtail Millet<br>Khichdi Box</b><span class="idtag" style="align-self:flex-start;font-size:11px;padding:3px 8px">🏷️ OB-2471-A</span></div></div>
+      <div class="mcard"><div class="m-h"><b style="color:var(--teal-d)">🚚 Out for delivery</b><small style="color:var(--orange);font-weight:700">ETA 18 min</small></div><div class="prog"><i style="width:72%"></i></div></div>
+      <div class="m-h" style="margin-top:16px"><b style="color:var(--teal-d)">Menus for you</b><small style="color:var(--orange)">See all</small></div>
+      <div class="hcats">
+        <div><img src="assets/diabetes-lowgi.jpg" alt="">Sugar</div><div><img src="assets/heart-salmon.jpg" alt="">Heart</div><div><img src="assets/pcos-bowl.jpg" alt="">PCOS</div><div><img src="assets/gut-liver.jpg" alt="">Gut</div>
+      </div>
+      <div class="mcard" style="display:flex;gap:12px;align-items:center"><div style="font-size:26px">📈</div><div style="flex:1"><b>HbA1c 6.8%</b> <small style="color:#1b9e5a;font-weight:700">▼ 0.6</small><br><small style="color:var(--muted)">Updated from 12 Dec report</small></div></div>
+    </div>
+    <div class="tabbar"><div class="on"><b>🏠</b>Home</div><div><b>🍱</b>Menu</div><div class="fab">＋</div><div><b>📈</b>Health</div><div><b>👤</b>Profile</div></div>
+  </div></div><div class="ph-cap">Home</div></div>
+
+  <!-- Meal Detail -->
+  <div><div class="phone"><div class="scr">
+    <div class="det-img"><img src="assets/heart-salmon.jpg" alt=""><div class="bk">←</div></div>
+    <div class="det">
+      <span class="chip chip-o">❤️ Cholesterol Friendly</span>
+      <h3 style="color:var(--teal-d);font-size:19px;margin-top:8px">Grilled Salmon Oat Bowl</h3>
+      <p style="color:var(--muted);font-size:12px">Avocado · Walnuts · Leafy greens · Lemon</p>
+      <div class="nut"><div><b>510</b>kcal</div><div><b>32g</b>Protein</div><div><b>9g</b>Fibre</div><div><b>Low</b>Sat. fat</div></div>
+      <div class="mcard" style="background:var(--teal-l);box-shadow:none;margin:0;font-size:12px">✅ <b>Dietician approved for you</b><br><span style="color:var(--muted)">Matches your LDL target. Salt: low · Oil: 1 tsp</span></div>
+      <a class="btn btn-o mbtn">Add to Thursday Lunch</a>
+    </div>
+  </div></div><div class="ph-cap">Meal Detail</div></div>
+
+  <!-- Lab upload -->
+  <div><div class="phone"><div class="scr">
+    <div class="sb"><span>9:41</span><span>📶 🔋</span></div>
+    <div class="pad">
+      <div class="m-h"><h3>Lab Reports</h3><span class="chip chip-t">3 files</span></div>
+      <div class="drop" style="padding:26px 12px;margin-top:14px"><div style="font-size:36px">📄</div><b style="color:var(--teal-d)">Upload your report</b><br><small>PDF or photo · max 10 MB</small><div style="display:flex;gap:8px;justify-content:center;margin-top:12px"><a class="btn btn-t" style="padding:8px 14px;font-size:12px">📷 Camera</a><a class="btn btn-w" style="padding:7px 14px;font-size:12px">📁 Files</a></div></div>
+      <div class="mcard"><div class="rep" style="border:0;padding:0"><span class="f">PDF</span><div><b>HbA1c + Lipid</b>12 Dec · <span style="color:#1b9e5a">Reviewed by Dt. Priya</span></div></div></div>
+      <div class="mcard"><div class="rep" style="border:0;padding:0"><span class="f">IMG</span><div><b>Thyroid Panel</b>04 Nov · <span style="color:#1b9e5a">Reviewed</span></div></div></div>
+      <div class="mcard" style="background:var(--orange-l);box-shadow:none;font-size:12px">💡 <b>Recommendation:</b> Add ragi + amla breakfast 3×/week to improve iron levels.</div>
+    </div>
+    <div class="tabbar"><div><b>🏠</b>Home</div><div><b>🍱</b>Menu</div><div class="fab">＋</div><div class="on"><b>📈</b>Health</div><div><b>👤</b>Profile</div></div>
+  </div></div><div class="ph-cap">Lab Report Upload</div></div>
+
+  <!-- Menu browse -->
+  <div><div class="phone"><div class="scr">
+    <div class="sb"><span>9:41</span><span>📶 🔋</span></div>
+    <div class="pad">
+      <h3 style="color:var(--teal-d)">Choose Your Meals</h3>
+      <div style="display:flex;gap:6px;margin-top:10px;overflow:hidden"><span class="chip" style="background:var(--teal);color:#fff">All</span><span class="chip chip-t">Sugar</span><span class="chip chip-t">Heart</span><span class="chip chip-t">PCOS</span><span class="chip chip-t">Senior</span></div>
+      <div class="mcard" style="display:flex;gap:10px;padding:10px"><img src="assets/pcos-bowl.jpg" style="width:84px;height:84px;border-radius:12px;object-fit:cover" alt=""><div style="flex:1"><b>Quinoa Chickpea Bowl</b><br><small style="color:var(--muted)">PCOS · 450 kcal · 24g protein</small><div class="m-h" style="margin-top:6px"><span class="chip chip-o">Approved</span><b style="color:var(--orange);font-size:20px">⊕</b></div></div></div>
+      <div class="mcard" style="display:flex;gap:10px;padding:10px"><img src="assets/senior-meal.jpg" style="width:84px;height:84px;border-radius:12px;object-fit:cover" alt=""><div style="flex:1"><b>Moong Dal Khichdi</b><br><small style="color:var(--muted)">Senior · 400 kcal · Low salt</small><div class="m-h" style="margin-top:6px"><span class="chip chip-o">Approved</span><b style="color:var(--orange);font-size:20px">⊕</b></div></div></div>
+      <div class="mcard" style="display:flex;gap:10px;padding:10px"><img src="assets/gut-liver.jpg" style="width:84px;height:84px;border-radius:12px;object-fit:cover" alt=""><div style="flex:1"><b>Idli Sambar & Papaya</b><br><small style="color:var(--muted)">Gut · 420 kcal · Probiotic</small><div class="m-h" style="margin-top:6px"><span class="chip chip-o">Approved</span><b style="color:var(--orange);font-size:20px">⊕</b></div></div></div>
+      <div class="mcard" style="display:flex;gap:10px;padding:10px;opacity:.55"><img src="assets/heart-salmon.jpg" style="width:84px;height:84px;border-radius:12px;object-fit:cover" alt=""><div style="flex:1"><b>Grilled Salmon Bowl</b><br><small style="color:#d0402b">🔒 Not in your plan – ask dietician</small></div></div>
+    </div>
+    <div class="tabbar"><div><b>🏠</b>Home</div><div class="on"><b>🍱</b>Menu</div><div class="fab">＋</div><div><b>📈</b>Health</div><div><b>👤</b>Profile</div></div>
+  </div></div><div class="ph-cap">Menu – Choose Your Meals</div></div>
+
+  <!-- Tracking -->
+  <div><div class="phone"><div class="scr">
+    <div class="map">
+      <svg viewBox="0 0 296 300" preserveAspectRatio="xMidYMid slice">
+        <rect width="296" height="300" fill="#e4eeeb"/>
+        <g stroke="#fff" stroke-width="14"><path d="M-10 80 H310"/><path d="M-10 210 H310"/><path d="M70 -10 V310"/><path d="M210 -10 V310"/></g>
+        <rect x="90" y="100" width="100" height="90" rx="10" fill="#cfe5df"/><rect x="230" y="230" width="60" height="60" rx="8" fill="#d6e7e3"/>
+        <path d="M30 260 C 70 210, 70 210, 140 210 S 210 150, 210 80 S 250 40, 260 40" fill="none" stroke="#008080" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 0"/>
+        <circle cx="140" cy="210" r="16" fill="#F28C28"/><text x="140" y="216" text-anchor="middle" font-size="16">🛵</text>
+        <circle cx="260" cy="40" r="12" fill="#004F55"/><circle cx="260" cy="40" r="5" fill="#fff"/>
+      </svg>
+      <div class="bk" style="position:absolute;top:48px;left:16px;width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700">←</div>
+    </div>
+    <div class="track">
+      <div class="m-h"><div><small style="color:var(--muted)">Arriving in</small><h3 style="font-size:24px">18 min</h3></div><span class="idtag">🏷️ OB-2471-A</span></div>
+      <div class="vs">
+        <div><i>✓</i><div><b>Cooked on camera</b><small>07:14 · Batch #B-1219-03 · ▶ Watch</small></div></div>
+        <div><i>✓</i><div><b>QA checked & weighed</b><small>08:50 · Signed by Anil</small></div></div>
+        <div><i>✓</i><div><b>ID scanned at dispatch</b><small>10:05 · Route R-4</small></div></div>
+        <div><i style="background:var(--orange)">🛵</i><div><b>Out for delivery – Suresh</b><small>📞 Call · 4.9★</small></div></div>
+        <div class="pend"><i></i><div><b style="color:var(--muted)">ID scan at your door</b></div></div>
+      </div>
+    </div>
+  </div></div><div class="ph-cap">Live Delivery Tracking</div></div>
+
+  <!-- Dietician chat -->
+  <div><div class="phone"><div class="scr" style="background:#fff">
+    <div class="sb"><span>9:41</span><span>📶 🔋</span></div>
+    <div class="pad" style="border-bottom:1px solid var(--line);padding-bottom:12px"><div class="dt" style="margin:0"><div class="p">PS</div><div style="flex:1"><b>Dt. Priya Sharma</b><br><small style="color:#1b9e5a">● Online · Your dietician</small></div><span style="font-size:20px">📹</span></div></div>
+    <div class="pad chat" style="padding-top:14px">
+      <div class="m them">Hi Rahul! I reviewed your 12 Dec report. HbA1c down to 6.8% 🎉</div>
+      <div class="m them">I'm adding a ragi breakfast on Mon/Wed/Fri and reducing rice at dinner.</div>
+      <div class="m me">That's great! Can I swap Friday lunch to paneer?</div>
+      <div class="m them">Yes – Methi Paneer Bhurji is approved for you ✅</div>
+      <div class="mcard" style="margin-top:4px;display:flex;gap:10px;align-items:center;background:var(--teal-l);box-shadow:none"><img src="assets/millet-thali.jpg" style="width:52px;height:52px;border-radius:10px;object-fit:cover;object-position:70% 50%" alt=""><div><b style="font-size:12px">Plan updated</b><br><small style="color:var(--muted)">Week 51 · 3 changes</small></div></div>
+    </div>
+    <div style="position:absolute;bottom:16px;left:14px;right:14px;display:flex;gap:8px"><div style="flex:1;background:var(--bg);border-radius:99px;padding:12px 16px;color:var(--muted)">Message…</div><div class="fab" style="margin:0;width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center">➤</div></div>
+  </div></div><div class="ph-cap">Dietician Chat</div></div>
+
+  <!-- Subscription -->
+  <div><div class="phone"><div class="scr">
+    <div class="sb"><span>9:41</span><span>📶 🔋</span></div>
+    <div class="pad">
+      <h3 style="color:var(--teal-d)">Choose Your Plan</h3>
+      <p style="color:var(--muted);font-size:12px">You have a recent lab report ✓ — we recommend the Dietician Plan.</p>
+      <div class="mcard" style="border:2px solid var(--teal);position:relative"><span class="chip" style="background:var(--orange);color:#fff;position:absolute;top:-10px;right:14px;font-size:10px">RECOMMENDED</span><b style="color:var(--teal-d);font-size:15px">🩺 Dietician Monthly Plan</b><p style="font-size:12px;color:var(--muted)">Full month planned from your lab report. Monthly consult.</p><b style="font-size:18px">₹11,999 <small style="font-size:11px;color:var(--muted)">/month</small></b></div>
+      <div class="mcard"><b style="color:var(--teal-d);font-size:15px">🍽️ Choose Your Meals</b><p style="font-size:12px;color:var(--muted)">Pick each meal from approved menu.</p><b style="font-size:18px">₹400–600 <small style="font-size:11px;color:var(--muted)">/meal</small></b></div>
+      <div class="mcard"><b style="color:var(--teal-d);font-size:15px">🔀 Hybrid</b><p style="font-size:12px;color:var(--muted)">Dietician base plan + approved swaps.</p><b style="font-size:18px">₹12,999 <small style="font-size:11px;color:var(--muted)">/month</small></b></div>
+      <div class="mcard" style="background:var(--orange-l);box-shadow:none;display:flex;gap:10px;align-items:center"><span style="font-size:26px">🎁</span><small><b>2 FREE ID-tagged lunch boxes</b><br>with every subscription</small></div>
+      <a class="btn btn-o" style="width:100%;justify-content:center;margin-top:14px">Continue to Payment</a>
+    </div>
+  </div></div><div class="ph-cap">Subscription Plans</div></div>
+
+</div>
+</body>
+</html>

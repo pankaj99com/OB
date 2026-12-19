@@ -1,0 +1,18 @@
+# dependencies & runtime data
+node_modules/
+app/data/
+app/media/uploads/
+.env
+__pycache__/
+*.pyc
+
+# large / regenerable media
+/Office_BOX_Journeys_Walkthrough.mp4
+video-src/walkthrough/audio/*.wav
+video-src/walkthrough/audio/*.mp3
+
+# OS / editor
+Thumbs.db
+.DS_Store
+desktop.ini
+.vscode/

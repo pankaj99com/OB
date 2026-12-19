@@ -1,0 +1,20 @@
+{
+    "name":  "office-box",
+    "version":  "1.0.0",
+    "description":  "Office BOX - dietician-planned meals, ID-tagged lunch boxes, batch videos and health portal",
+    "main":  "server.js",
+    "scripts":  {
+                    "start":  "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server.js",
+                    "test":  "node --disable-warning=ExperimentalWarning --test test/api.test.js"
+                },
+    "author":  "",
+    "license":  "ISC",
+    "dependencies":  {
+                         "express":  "^4.22.3",
+                         "jsqr":  "^1.4.0",
+                         "qrcode":  "^1.5.4"
+                     },
+    "engines":  {
+                    "node":  "\u003e=22.13"
+                }
+}

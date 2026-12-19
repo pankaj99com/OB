@@ -1,0 +1,556 @@
+[
+ {
+  "id": "intro",
+  "duration": 20.832,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 3.6067007,
+    "text": "Namaste, and welcome to Office BOX."
+   },
+   {
+    "start": 3.5567007,
+    "end": 8.4149476,
+    "text": "Eat right for your report, and live light, every day."
+   },
+   {
+    "start": 8.4149476,
+    "end": 13.8917512,
+    "text": "In the next few minutes, I will walk you through how every journey works."
+   },
+   {
+    "start": 13.8917513,
+    "end": 20.7603073,
+    "text": "For the member, the dietician, the kitchen, the delivery partner, and the admin team."
+   }
+  ],
+  "chapter": "Welcome"
+ },
+ {
+  "id": "signup",
+  "duration": 31.752,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 2.923711,
+    "text": "Let us start with the member."
+   },
+   {
+    "start": 2.873711,
+    "end": 6.005154,
+    "text": "Signing up takes under a minute."
+   },
+   {
+    "start": 6.005154,
+    "end": 16.6365963,
+    "text": "You enter your name, phone and office address, choose veg or non-veg, and tick your health conditions, like diabetes or cholesterol."
+   },
+   {
+    "start": 16.6365964,
+    "end": 19.8840187,
+    "text": "You also mention any allergies."
+   },
+   {
+    "start": 19.8840188,
+    "end": 31.6881414,
+    "text": "Before the account is created, we take clear consent to use your health data, and we remind you that this is dietary support, not a replacement for your doctor."
+   }
+  ],
+  "chapter": "Member journey \u00b7 1 Sign up"
+ },
+ {
+  "id": "home",
+  "duration": 29.472,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 2.9623708,
+    "text": "This is the member home screen."
+   },
+   {
+    "start": 2.9123708,
+    "end": 7.474226,
+    "text": "Rahul is on the Dietician Monthly Plan for blood sugar."
+   },
+   {
+    "start": 7.4742261,
+    "end": 15.2706171,
+    "text": "He can see today's lunch, the box I.D. it will come in, and exactly where it is right now."
+   },
+   {
+    "start": 15.2706171,
+    "end": 29.4072137,
+    "text": "Every member gets two complimentary lunch boxes, tagged A and B, with their own member I.D. Below that, his latest health markers and his dietician's advice are always one tap away."
+   }
+  ],
+  "chapter": "Member journey \u00b7 2 Home"
+ },
+ {
+  "id": "health",
+  "duration": 30.336,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 6.854123,
+    "text": "In the health portal, Rahul uploads his lab reports as a P.D.F. or a photo."
+   },
+   {
+    "start": 6.804123,
+    "end": 14.0592769,
+    "text": "The system checks that the file is genuine, so a fake or harmful file is simply rejected."
+   },
+   {
+    "start": 14.059277,
+    "end": 24.3943276,
+    "text": "His dietician reviews each report, and his HbA1c, fasting sugar and L.D.L. trends are shown as simple charts."
+   },
+   {
+    "start": 24.3943276,
+    "end": 30.2706157,
+    "text": "You can see his HbA1c coming down nicely, month on month."
+   }
+  ],
+  "chapter": "Member journey \u00b7 3 Health portal"
+ },
+ {
+  "id": "menu",
+  "duration": 25.152,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 2.189175,
+    "text": "Next, the menu."
+   },
+   {
+    "start": 2.139175,
+    "end": 6.1984529,
+    "text": "Every dish is tagged by a registered dietician."
+   },
+   {
+    "start": 6.198453,
+    "end": 10.4381433,
+    "text": "Rahul sees only what is safe for his plan."
+   },
+   {
+    "start": 10.4381433,
+    "end": 21.0953588,
+    "text": "If he tries to order something outside his plan, like a non-veg dish when he is vegetarian, the app politely blocks it and tells him why."
+   },
+   {
+    "start": 21.0953589,
+    "end": 25.0902038,
+    "text": "Allergies are checked against every single dish."
+   }
+  ],
+  "chapter": "Member journey \u00b7 4 Menu & rules"
+ },
+ {
+  "id": "chat",
+  "duration": 8.928,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 8.9159785,
+    "text": "And whenever he has a question, he can chat securely with his own dedicated dietician, right inside the app."
+   }
+  ],
+  "chapter": "Member journey \u00b7 5 Dietician chat"
+ },
+ {
+  "id": "paymeal",
+  "duration": 26.088,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 2.124742,
+    "text": "Now, payments."
+   },
+   {
+    "start": 2.074742,
+    "end": 4.948453,
+    "text": "Arjun prefers to pay per meal."
+   },
+   {
+    "start": 4.9484531,
+    "end": 12.332473,
+    "text": "Prices range from four hundred to six hundred rupees, including G.S.T., depending on the dish."
+   },
+   {
+    "start": 12.3324731,
+    "end": 20.9922661,
+    "text": "He picks a meal, taps pay and book, and pays by U.P.I., card, or net banking, through Razorpay."
+   },
+   {
+    "start": 20.9922661,
+    "end": 26.0180388,
+    "text": "Only after payment is confirmed does the order go to the kitchen."
+   }
+  ],
+  "chapter": "Payments \u00b7 Pay per meal"
+ },
+ {
+  "id": "subscribe",
+  "duration": 29.04,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 5.256185,
+    "text": "If he wants the dietician to plan everything, he can subscribe."
+   },
+   {
+    "start": 5.206185,
+    "end": 16.6237097,
+    "text": "The Dietician Monthly Plan is eleven thousand, nine hundred and ninety nine rupees, and covers the entire month, twenty six lunches, Monday to Saturday."
+   },
+   {
+    "start": 16.6237098,
+    "end": 20.2448434,
+    "text": "The Hybrid plan adds unlimited swaps."
+   },
+   {
+    "start": 20.2448435,
+    "end": 28.9690695,
+    "text": "The moment payment goes through, the full month is scheduled automatically, and a proper G.S.T. receipt is generated."
+   }
+  ],
+  "chapter": "Payments \u00b7 Monthly plan"
+ },
+ {
+  "id": "dietician",
+  "duration": 24.456,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 3.72268,
+    "text": "Now let us look at the dietician's side."
+   },
+   {
+    "start": 3.67268,
+    "end": 13.0927822,
+    "text": "Dietician Priya sees only the members assigned to her, with their latest markers and any new reports waiting for review."
+   },
+   {
+    "start": 13.0927823,
+    "end": 19.5360806,
+    "text": "She opens Rahul's record, reviews his report, and sends a recommendation."
+   },
+   {
+    "start": 19.5360806,
+    "end": 24.3814409,
+    "text": "Rahul gets it instantly, on SMS and WhatsApp."
+   }
+  ],
+  "chapter": "Dietician journey"
+ },
+ {
+  "id": "rules",
+  "duration": 14.424,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 7.8206178,
+    "text": "She can also approve or block any dish for a particular member, and move him to a different category."
+   },
+   {
+    "start": 7.7706178,
+    "end": 14.3556687,
+    "text": "Every change is recorded in the audit trail, with the old value and the new value."
+   }
+  ],
+  "chapter": "Dietician journey \u00b7 Menu rules"
+ },
+ {
+  "id": "privacy",
+  "duration": 12.456,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 2.4469069,
+    "text": "Privacy is strict."
+   },
+   {
+    "start": 2.3969069,
+    "end": 12.3840193,
+    "text": "If a dietician from another team tries to open Rahul's record, access is denied, and the attempt itself is logged for the admin."
+   }
+  ],
+  "chapter": "Dietician journey \u00b7 Privacy"
+ },
+ {
+  "id": "kitchen",
+  "duration": 24.336,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 2.4340204,
+    "text": "Now, into the kitchen."
+   },
+   {
+    "start": 2.3840204,
+    "end": 10.992267,
+    "text": "Every morning, the kitchen lead sees all of today's boxes, grouped by dish, with allergy warnings in red."
+   },
+   {
+    "start": 10.992267,
+    "end": 16.5592768,
+    "text": "He starts a cooking batch with the chef's name and the ingredient lot."
+   },
+   {
+    "start": 16.5592768,
+    "end": 24.2783482,
+    "text": "At that moment, every member in that batch gets a message saying, your meal is being cooked now."
+   }
+  ],
+  "chapter": "Kitchen journey \u00b7 Batches"
+ },
+ {
+  "id": "video",
+  "duration": 22.92,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 2.923711,
+    "text": "And here is the special part."
+   },
+   {
+    "start": 2.873711,
+    "end": 5.8505148,
+    "text": "Every batch is cooked on camera."
+   },
+   {
+    "start": 5.8505149,
+    "end": 11.4046381,
+    "text": "The member can watch the exact video of the batch his meal came from."
+   },
+   {
+    "start": 11.4046381,
+    "end": 22.847936,
+    "text": "The chef cooks with hairnet, mask and gloves, portions are weighed, and the I.D. label with the member's box number is printed and stuck on the lid."
+   }
+  ],
+  "chapter": "Kitchen journey \u00b7 Cooked on camera"
+ },
+ {
+  "id": "qa",
+  "duration": 16.992,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 4.5474222,
+    "text": "Before packing, the kitchen does a Q.A. sign off."
+   },
+   {
+    "start": 4.4974222,
+    "end": 10.9536071,
+    "text": "The core temperature must be at least seventy five degrees, and the portion is weighed."
+   },
+   {
+    "start": 10.9536072,
+    "end": 16.932988,
+    "text": "If the food is not hot enough, the app does not allow it to move forward."
+   }
+  ],
+  "chapter": "Kitchen journey \u00b7 QA sign-off"
+ },
+ {
+  "id": "scan",
+  "duration": 25.032,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 3.2716491,
+    "text": "Now, the most important check."
+   },
+   {
+    "start": 3.2216491,
+    "end": 5.5670097,
+    "text": "Packing the correct box."
+   },
+   {
+    "start": 5.5670098,
+    "end": 11.2886587,
+    "text": "Each box is scanned using the Q.R. code on its orange I.D. label."
+   },
+   {
+    "start": 11.2886587,
+    "end": 19.7164929,
+    "text": "If someone picks up the wrong box, the screen turns red, says exactly whose box it is, and blocks it."
+   },
+   {
+    "start": 19.716493,
+    "end": 24.9613378,
+    "text": "Only when the I.D. matches, does it turn green and get packed."
+   }
+  ],
+  "chapter": "Kitchen journey \u00b7 Correct box"
+ },
+ {
+  "id": "scanclip",
+  "duration": 14.976,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 3.6840202,
+    "text": "You can see the same check in the kitchen video."
+   },
+   {
+    "start": 3.6340202,
+    "end": 8.402061,
+    "text": "A wrong box is scanned, rejected, and set aside."
+   },
+   {
+    "start": 8.402061,
+    "end": 14.9097923,
+    "text": "Then the correct box is scanned, and only that one goes into the delivery bag."
+   }
+  ],
+  "chapter": "Kitchen journey \u00b7 Wrong box caught"
+ },
+ {
+  "id": "dispatch",
+  "duration": 20.856,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 6.7510303,
+    "text": "At dispatch, the box is scanned once more, and handed to a delivery partner."
+   },
+   {
+    "start": 6.7010303,
+    "end": 13.3634008,
+    "text": "The system creates a four digit delivery O.T.P., and sends it only to the member."
+   },
+   {
+    "start": 13.3634008,
+    "end": 20.7860805,
+    "text": "The kitchen can also print all the Q.R. labels for the day, with allergy warnings, in one click."
+   }
+  ],
+  "chapter": "Kitchen journey \u00b7 Dispatch & labels"
+ },
+ {
+  "id": "track",
+  "duration": 26.112,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 2.6659791,
+    "text": "Back on Rahul's side."
+   },
+   {
+    "start": 2.6159791,
+    "end": 9.9871124,
+    "text": "He can see his delivery partner's name, call him directly, and track him live on the map."
+   },
+   {
+    "start": 9.9871124,
+    "end": 17.0489674,
+    "text": "His delivery O.T.P. is shown here, and he also gets it on SMS and WhatsApp."
+   },
+   {
+    "start": 17.0489675,
+    "end": 26.0566986,
+    "text": "And the full journey of his box, from cooking to Q.A. to each I.D. scan, is right there, along with the kitchen video."
+   }
+  ],
+  "chapter": "Member journey \u00b7 Live tracking"
+ },
+ {
+  "id": "driver",
+  "duration": 15.696,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 2.8077317,
+    "text": "Now the delivery partner app."
+   },
+   {
+    "start": 2.7577317,
+    "end": 8.7628857,
+    "text": "Suresh goes on duty, which shares his live location with the members."
+   },
+   {
+    "start": 8.7628858,
+    "end": 15.6314418,
+    "text": "He sees his deliveries, with address, a call button, and one tap navigation."
+   }
+  ],
+  "chapter": "Delivery partner journey"
+ },
+ {
+  "id": "deliver",
+  "duration": 23.328,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 3.4520615,
+    "text": "At the door, he must do two things."
+   },
+   {
+    "start": 3.4020615,
+    "end": 7.8608239,
+    "text": "Scan the box, and enter the O.T.P. from the member."
+   },
+   {
+    "start": 7.860824,
+    "end": 13.0541224,
+    "text": "Wrong box, or wrong O.T.P., and the delivery is blocked."
+   },
+   {
+    "start": 13.0541225,
+    "end": 23.2603071,
+    "text": "When both are correct, the delivery is confirmed with time and location, and Rahul instantly gets a message saying, delivered."
+   }
+  ],
+  "chapter": "Delivery partner journey \u00b7 OTP handover"
+ },
+ {
+  "id": "admin",
+  "duration": 25.056,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 2.9365976,
+    "text": "Finally, the admin team."
+   },
+   {
+    "start": 2.8865976,
+    "end": 10.0386588,
+    "text": "The dashboard shows revenue, active subscriptions, meals today, and wrong boxes caught."
+   },
+   {
+    "start": 10.0386588,
+    "end": 24.9999976,
+    "text": "Admin can change plan prices and per dish prices at any time, see every payment with receipts and refunds, check every SMS and WhatsApp message sent, and review the complete audit trail."
+   }
+  ],
+  "chapter": "Admin journey"
+ },
+ {
+  "id": "outro",
+  "duration": 19.92,
+  "sentences": [
+   {
+    "start": 0.1,
+    "end": 2.7304121,
+    "text": "So that is Office BOX."
+   },
+   {
+    "start": 2.6804121,
+    "end": 14.7036068,
+    "text": "Upload your report, talk to your dietician, get your own I.D. box, and a fresh, healthy meal at your door, cooked on camera, and checked at every step."
+   },
+   {
+    "start": 14.7036069,
+    "end": 16.9201015,
+    "text": "Thank you for watching."
+   },
+   {
+    "start": 16.9201015,
+    "end": 19.8453589,
+    "text": "Eat right, and live light."
+   }
+  ],
+  "chapter": "Office BOX"
+ }
+]
