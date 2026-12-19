@@ -2,8 +2,11 @@
 
 Dietician-planned, doctor-guided meals delivered in ID-tagged lunch boxes, with a cooking video for every batch, a health portal, payments, SMS/WhatsApp updates and a delivery-partner app.
 
+📘 **[Installation & running guide](./docs/INSTALL.md)** · 🏗️ **[Project documentation – architecture, tech stack, data model, API, security](./docs/PROJECT.md)**
+
 | Folder | What's inside |
 |--------|---------------|
+| [docs/](./docs/) | Installation guide and project documentation |
 | [app/](./app/) | The working web + mobile (PWA) app – see [app/README.md](./app/README.md) to run it |
 | [design/](./design/) | Clickable HTML design mockup (`design/index.html`) and HD screenshots |
 | [video-src/](./video-src/) | Scripts that render the kitchen batch videos and the narrated journeys walkthrough |
