@@ -134,6 +134,8 @@ cp .env.example .env        # Windows: copy .env.example .env
 | Start | `npm start` |
 | Use another port | `PORT=4000 npm start` (PowerShell: `$env:PORT=4000; npm start`) |
 | Run tests | `npm test` |
+| See the project story + live change history | Open <http://localhost:3000/story> |
+| List commits not yet in the changelog | `npm run changelog` (add `-- --write` to append them under `[Unreleased]`) |
 | **Reset demo data** | Stop the app, delete `app/data/` and `app/media/uploads/`, then `npm start` again |
 | Change prices | Log in as admin → **Pricing** (or edit `DEFAULT_SETTINGS` / `DISH` in `db.js` before the first start) |
 | Replace a food photo | Overwrite the file with the same name in `app/public/img/dishes/` |

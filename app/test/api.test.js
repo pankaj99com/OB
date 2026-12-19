@@ -284,3 +284,12 @@ test('labels endpoint returns a QR code per box', async () => {
   assert.ok(r.body.length);
   assert.match(r.body[0].qr, /^<svg/);
 });
+
+test('story page and its live change history are served', async () => {
+  const story = await fetch(base + '/story');
+  assert.equal(story.status, 200);
+  assert.match(await story.text(), /The Office BOX Story/);
+  const log = await fetch(base + '/changelog.md');
+  assert.equal(log.status, 200);
+  assert.match(await log.text(), /^## \[Unreleased\]/m);
+});

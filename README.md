@@ -2,7 +2,9 @@
 
 Dietician-planned, doctor-guided meals delivered in ID-tagged lunch boxes, with a cooking video for every batch, a health portal, payments, SMS/WhatsApp updates and a delivery-partner app.
 
-📘 **[Installation & running guide](./docs/INSTALL.md)** · 🏗️ **[Project documentation – architecture, tech stack, data model, API, security](./docs/PROJECT.md)**
+📘 **[Installation & running guide](./docs/INSTALL.md)** · 🏗️ **[Project documentation – architecture, tech stack, data model, API, security](./docs/PROJECT.md)** · 📖 **[The story](./app/public/story.html)** (open `/story` in the running app) · 📝 **[Changelog](./CHANGELOG.md)**
+
+> **Tracking changes:** every change adds a line to [`CHANGELOG.md`](./CHANGELOG.md) under `[Unreleased]`. The story page shows it live. Run `npm run changelog` in `app/` to list commits not yet recorded.
 
 | Folder | What's inside |
 |--------|---------------|

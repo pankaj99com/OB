@@ -272,6 +272,12 @@ const pricing = () => {
     meals_per_month: Number(D.getSetting('meals_per_month')), gst_pct: Number(D.getSetting('gst_pct')), meal_min: r.mn, meal_max: r.mx };
 };
 app.get('/api/meta', (req, res) => res.json({ categories: D.CATEGORIES, conditions: D.CONDITIONS, today: today(), pricing: pricing(), integrations: I.status() }));
+// Project change history for the story page (/story); lives at the repository root.
+app.get('/changelog.md', (req, res) => {
+  const file = path.join(__dirname, '..', 'CHANGELOG.md');
+  if (!fs.existsSync(file)) return res.status(404).type('text').send('CHANGELOG.md not found');
+  res.type('text/markdown; charset=utf-8').set('Cache-Control', 'no-cache').sendFile(file);
+});
 
 // ---------- menu & orders ----------
 app.get('/api/menu', auth(), (req, res) => {

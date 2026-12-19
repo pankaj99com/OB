@@ -138,6 +138,8 @@ Runtime dependencies are deliberately minimal: **`express`, `qrcode`, `jsqr`**.
 ```
 OB/
 ├─ README.md
+├─ CHANGELOG.md               ← every change, by version (rendered live on /story)
+├─ .github/copilot-instructions.md ← "log every change" rule for contributors & Copilot
 ├─ docs/
 │  ├─ INSTALL.md              ← installation & running guide
 │  └─ PROJECT.md              ← this document
@@ -145,10 +147,12 @@ OB/
 │  ├─ server.js               ← REST API, RBAC, rules engine, payments, kitchen, driver, admin
 │  ├─ db.js                   ← SQLite schema, migrations, demo seed data, menu + prices
 │  ├─ integrations.js         ← Razorpay + Twilio adapters (live/demo)
-│  ├─ package.json            ← scripts: start, test
+│  ├─ scripts/changelog.js    ← `npm run changelog`: commits not yet in CHANGELOG.md
+│  ├─ package.json            ← scripts: start, test, changelog
 │  ├─ .env.example            ← provider keys template
 │  ├─ public/                 ← front end (served statically)
 │  │  ├─ index.html
+│  │  ├─ story.html           ← "how Office BOX came to life" + live change history (/story)
 │  │  ├─ js/app.js            ← SPA: all screens for 5 roles
 │  │  ├─ css/app.css          ← design system + responsive/mobile + print (labels)
 │  │  ├─ sw.js, manifest.webmanifest

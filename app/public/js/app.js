@@ -126,7 +126,7 @@ function authView(app) {
           <h1>Eat Right For <em>Your Report.</em><br>Live Light Every Day.</h1>
           <p class="big" style="opacity:.9;max-width:480px">Meals planned around your lab results, cooked on camera, packed in your own ID-tagged lunch box and scanned at your door.</p></div>
         <div class="flow"><span>📄 Upload report</span><span>👩‍⚕️ Talk to dietician</span><span>🏷️ Get ID box</span><span>🍱 Fresh meal at door</span></div>
-        <div class="flow" style="margin-top:10px"><span>🩺 Monthly plan ${inr(S.meta.pricing.dietician)}</span><span>🍽️ Per meal ${inr(S.meta.pricing.meal_min)}–${inr(S.meta.pricing.meal_max).slice(1)}</span></div>
+        <div class="flow" style="margin-top:10px"><span>🩺 Monthly plan ${inr(S.meta.pricing.dietician)}</span><span>🍽️ Per meal ${inr(S.meta.pricing.meal_min)}–${inr(S.meta.pricing.meal_max).slice(1)}</span><a href="/story" style="background:#fff;color:var(--teal-d);padding:6px 12px;border-radius:99px">📖 Our story</a></div>
       </div>
       <div class="pane"><form id="af" autocomplete="on">
         <div class="tabs"><button type="button" data-m="login" class="${mode === 'login' ? 'on' : ''}">Log in</button><button type="button" data-m="register" class="${mode === 'register' ? 'on' : ''}">Join Office BOX</button></div>
