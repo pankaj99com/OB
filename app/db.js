@@ -85,8 +85,11 @@ const DISH = {
 };
 for (const m of MENU) { const d = DISH[m[0]]; m[6] = `dishes/${d[0]}.jpg`; m.push(d[1]); }
 
-// Plan pricing (₹, incl. GST). Monthly plans cover a full month of lunches (Mon–Sat ≈ 26 deliveries) + dietician consults.
-const DEFAULT_SETTINGS = { price_dietician_month: '11999', price_hybrid_month: '12999', meals_per_month: '26', gst_pct: '5' };
+// Kitchen base: Isha Misty Green, Varthur, Bengaluru (approximate coordinates)
+const KITCHEN = { name: 'Office BOX Kitchen, Isha Misty Green, Varthur, Bengaluru', lat: 12.9392, lng: 77.7476 };
+
+// Plan pricing (₹, incl. GST). Monthly plans cover a full month of lunches (all 7 days ≈ 30 deliveries) + dietician consults.
+const DEFAULT_SETTINGS = { price_dietician_month: '11999', price_hybrid_month: '12999', meals_per_month: '30', gst_pct: '5' };
 
 function ensureColumn(table, col, def) {
   if (!db.prepare(`PRAGMA table_info(${table})`).all().some((c) => c.name === col)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} ${def}`);
@@ -141,6 +144,9 @@ function init() {
   ensureColumn('orders', 'driver_id', 'INTEGER');
   ensureColumn('orders', 'otp', 'TEXT');
   ensureColumn('orders', 'payment_id', 'INTEGER');
+  db.prepare('UPDATE driver_locations SET lat=?, lng=? WHERE lat NOT BETWEEN 12.89 AND 13.03 OR lng NOT BETWEEN 77.69 AND 77.82').run(KITCHEN.lat, KITCHEN.lng);
+  const demoAddr = { 'rahul@demo.in': 'Tower B, 7th floor, ITPL Main Road, Whitefield, Bengaluru', 'sneha@demo.in': 'Prestige Shantiniketan, Whitefield, Bengaluru', 'meera@demo.in': 'Varthur Main Road, Varthur, Bengaluru', 'arjun@demo.in': 'Gunjur Road, Varthur, Bengaluru', 'nisha@demo.in': 'Hope Farm Junction, Whitefield, Bengaluru' };
+  for (const [em, ad] of Object.entries(demoAddr)) db.prepare("UPDATE users SET address=? WHERE email=? AND address NOT LIKE '%Whitefield%' AND address NOT LIKE '%Varthur%'").run(ad, em);
   for (const [k, v] of Object.entries(DEFAULT_SETTINGS)) db.prepare('INSERT OR IGNORE INTO settings VALUES(?,?)').run(k, v);
   const sync = db.prepare("UPDATE menu_items SET image=? WHERE name=? AND image NOT LIKE 'dishes/%'");
   const syncPrice = db.prepare('UPDATE menu_items SET price=? WHERE name=? AND price=450');
@@ -180,17 +186,17 @@ function seed() {
   addUser({ role: 'admin', name: 'Ops Admin', email: 'admin@officebox.in' });
   const rahul = addUser({ role: 'member', name: 'Rahul Kumar', email: 'rahul@demo.in', phone: '+91 98765 43210', member_code: 'OB-2471',
     diet: 'veg', conditions: ['Diabetes', 'Cholesterol'], allergies: 'none', category: 'Blood Sugar Friendly', plan_model: 'dietician',
-    dietician_id: priya, address: 'Tower B, 7th floor, Cyber City, Gurugram' });
+    dietician_id: priya, address: 'Tower B, 7th floor, ITPL Main Road, Whitefield, Bengaluru' });
   const sneha = addUser({ role: 'member', name: 'Sneha Mehta', email: 'sneha@demo.in', phone: '+91 98111 22334', member_code: 'OB-3318',
     diet: 'veg', conditions: ['PCOS'], allergies: 'peanut', category: 'PCOS & Weight', plan_model: 'choose',
-    dietician_id: kavya, address: 'Prestige Tech Park, Bengaluru' });
+    dietician_id: kavya, address: 'Prestige Shantiniketan, Whitefield, Bengaluru' });
 
   const meera = addUser({ role: 'member', name: 'Meera Iyer', email: 'meera@demo.in', phone: '+91 98100 66040', member_code: 'OB-6604', diet: 'veg',
-    conditions: ['Diabetes'], allergies: 'none', category: 'Blood Sugar Friendly', plan_model: 'dietician', dietician_id: priya, address: 'DLF Phase 3, Gurugram' });
+    conditions: ['Diabetes'], allergies: 'none', category: 'Blood Sugar Friendly', plan_model: 'dietician', dietician_id: priya, address: 'Varthur Main Road, Varthur, Bengaluru' });
   const arjun = addUser({ role: 'member', name: 'Arjun Nair', email: 'arjun@demo.in', phone: '+91 98200 55200', member_code: 'OB-5520', diet: 'nonveg',
-    conditions: ['Cholesterol'], allergies: 'none', category: 'Cholesterol Friendly', plan_model: 'choose', dietician_id: priya, address: 'Hiranandani, Powai, Mumbai' });
+    conditions: ['Cholesterol'], allergies: 'none', category: 'Cholesterol Friendly', plan_model: 'choose', dietician_id: priya, address: 'Gunjur Road, Varthur, Bengaluru' });
   const nisha = addUser({ role: 'member', name: 'Nisha Verma', email: 'nisha@demo.in', phone: '+91 98450 77310', member_code: 'OB-7731', diet: 'veg',
-    conditions: ['PCOS'], allergies: 'none', category: 'PCOS & Weight', plan_model: 'hybrid', dietician_id: kavya, address: 'Whitefield, Bengaluru' });
+    conditions: ['PCOS'], allergies: 'none', category: 'PCOS & Weight', plan_model: 'hybrid', dietician_id: kavya, address: 'Hope Farm Junction, Whitefield, Bengaluru' });
 
   const t = today();
   // Rahul's dietician approved a cholesterol dish + a blocked one
@@ -215,7 +221,7 @@ function seed() {
   o.run('ORD-1062', nisha, item('Quinoa Chickpea Bowl'), t, 'OB-7731-A', 'qa_passed', b2, 'dietician', `${t} 09:05:00`);
   db.prepare("UPDATE batches SET status='qa_passed' WHERE id=?").run(b2);
   const rot = ['Moong Dal Chilla + Mint Chutney', 'Oats Rajma Bowl', 'Methi Paneer Bhurji + Millet Roti', 'Foxtail Millet Khichdi Box'];
-  const svc = []; for (let i = 1; svc.length < 4; i++) if (new Date(addDays(t, i) + 'T00:00:00Z').getUTCDay() !== 0) svc.push(addDays(t, i)); // Mon–Sat only
+  const svc = [1, 2, 3, 4].map((i) => addDays(t, i));
   for (let i = 1; i <= 4; i++) o.run(`ORD-${1043 + i * 2}`, rahul, item(rot[i - 1]), svc[i - 1], `OB-2471-${i % 2 ? 'B' : 'A'}`, 'placed', null, 'dietician', null);
   // past delivered orders for history
   for (let i = 1; i <= 3; i++) o.run(`ORD-10${30 + i}`, rahul, item(rot[i]), addDays(t, -i), `OB-2471-${i % 2 ? 'B' : 'A'}`, 'delivered', null, 'dietician', `${addDays(t, -i)} 12:41:00`);
@@ -245,7 +251,7 @@ function seed() {
   const suresh = addUser({ role: 'driver', name: 'Suresh Yadav', email: 'driver@officebox.in', phone: '+91 99999 12345' });
   addUser({ role: 'driver', name: 'Imran Khan', email: 'driver2@officebox.in', phone: '+91 99999 67890' });
   db.prepare("UPDATE orders SET driver_id=?, otp='4821' WHERE code='ORD-1042'").run(suresh);
-  db.prepare('INSERT INTO driver_locations VALUES(?,?,?,?)').run(suresh, 28.4945, 77.0887, `${t} 10:20:00`);
+  db.prepare('INSERT INTO driver_locations VALUES(?,?,?,?)').run(suresh, KITCHEN.lat, KITCHEN.lng, `${t} 10:20:00`);
 
   // paid subscriptions (demo payments) and pay-per-meal orders
   const pay = db.prepare(`INSERT INTO payments(member_id,purpose,ref_id,description,amount,status,provider,provider_order_id,provider_payment_id,method,created_at,paid_at)
@@ -265,4 +271,4 @@ function seed() {
   }
 }
 
-module.exports = { db, init, today, addDays, hashPassword, verifyPassword, addUser, getSetting, CATEGORIES, CONDITIONS, categoryFor };
+module.exports = { db, init, today, addDays, hashPassword, verifyPassword, addUser, getSetting, CATEGORIES, CONDITIONS, categoryFor, KITCHEN };

@@ -156,7 +156,7 @@ function authView(app) {
           <label class="f">Health conditions (select all that apply)</label>
           <div class="chips wrap" id="conds" style="flex-wrap:wrap">${S.meta.conditions.map((c) => `<span class="chip" data-v="${esc(c)}">${esc(c)}</span>`).join('')}</div>
           <label class="f">Allergies / intolerances</label><input class="in" name="allergies" placeholder="e.g. peanut, gluten – or none">
-          <label class="f">Delivery address (office / home)</label><input class="in" name="address">
+          <label class="f">Delivery address (Whitefield or Varthur, Bengaluru)</label><input class="in" name="address" placeholder="e.g. ITPL Main Road, Whitefield">
           <label class="check"><input type="checkbox" name="consent" required><span>I consent to Office BOX processing my health data (lab reports, metrics) to plan my meals. Only my assigned dietician can see it. <b>Dietary support only – not a replacement for my doctor or medicine.</b></span></label>
           <button class="btn btn-o btn-block mt2">Create account</button>`}
         ${S.installEvt ? '<button type="button" class="btn btn-g btn-block mt" id="inst">📲 Install the app</button>' : ''}
@@ -281,8 +281,8 @@ async function pHome(el) {
 async function pMenu(el) {
   const items = await api('/menu');
   const t = S.meta.today;
-  const dates = Array.from({ length: 10 }, (_, i) => { const d = new Date(t + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + i); return d; })
-    .filter((d) => d.getUTCDay() !== 0).slice(0, 8).map((d) => d.toISOString().slice(0, 10));
+  const dates = Array.from({ length: 8 }, (_, i) => { const d = new Date(t + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + i); return d; })
+    .map((d) => d.toISOString().slice(0, 10));
   let cat = 'mine', date = dates.find((d) => d > t) || dates[0];
   const cats = ['mine', 'all', ...S.meta.categories.map((c) => c.key)];
   const draw = () => {
@@ -430,7 +430,7 @@ async function pPlan(el) {
   const [bill, u] = await Promise.all([api('/billing'), api('/me')]);
   S.user = u;
   const pr = bill.pricing, sub = bill.subscription;
-  const P = [['dietician', '🩺 Dietician Monthly Plan', `Your dietician plans the entire month – ${pr.meals_per_month} lunches (Mon–Sat) around your lab results.`, ['Whole month scheduled automatically', 'Free swaps to approved dishes', 'Monthly consultation + chat', 'Progress reviews'], 'Recommended', pr.dietician, 'month'],
+  const P = [['dietician', '🩺 Dietician Monthly Plan', `Your dietician plans the entire month – ${pr.meals_per_month} lunches (all 7 days) around your lab results.`, ['Whole month scheduled automatically', 'Free swaps to approved dishes', 'Monthly consultation + chat', 'Progress reviews'], 'Recommended', pr.dietician, 'month'],
     ['hybrid', '🔀 Hybrid', 'Dietician plan for the month, plus extra flexibility to pick from approved dishes any day.', ['Whole month scheduled', 'Unlimited approved swaps', 'Priority dietician chat', 'Monthly consultation'], '', pr.hybrid, 'month'],
     ['choose', '🍽️ Choose Your Meals', 'No commitment – pick and pay for each meal from the dietician-tagged menu.', ['Pay only for days you order', 'Only approved dishes', 'Book up to 30 days ahead'], '', `${pr.meal_min}–${pr.meal_max}`, 'meal']];
   el.innerHTML = pageTop('Plan & payments', `All prices include ${pr.gst_pct}% GST. 2 ID-tagged lunch boxes are free with every plan.`) + `
@@ -474,7 +474,7 @@ async function pProfile(el) {
       <p class="small mt"><b>Conditions:</b> ${esc(u.conditions.join(', ') || '—')}<br><b>Menu category:</b> ${esc(u.category)}<br><b>Diet:</b> ${u.diet === 'veg' ? 'Vegetarian' : 'Non-vegetarian'}<br><b>Dietician:</b> ${esc(u.dietician ? u.dietician.name : '—')}<br><b>Consent captured:</b> ${esc((u.consent_at || '').slice(0, 10))}</p>` : ''}
       <div class="row wrap mt2">${S.installEvt ? '<button class="btn btn-g" id="inst">📲 Install app</button>' : ''}<button class="btn btn-r" id="lo2">Log out</button></div></div>
     ${u.role === 'member' ? `<form class="card s6" id="pf"><h3>Delivery & safety details</h3><label class="f">Phone</label><input class="in" name="phone" value="${esc(u.phone)}">
-      <label class="f">Delivery address</label><textarea class="in" name="address">${esc(u.address)}</textarea>
+      <label class="f">Delivery address (Whitefield or Varthur only)</label><textarea class="in" name="address">${esc(u.address)}</textarea>
       <label class="f">Allergies / intolerances</label><input class="in" name="allergies" value="${esc(u.allergies)}"><p class="small muted mt">Allergies are checked against every dish and at every batch.</p><button class="btn btn-o mt">Save</button></form>` : ''}</div>`;
   $('#lo2', el).onclick = async () => { try { await api('/auth/logout', { body: {} }); } catch {} logoutLocal(); };
   if ($('#inst', el)) $('#inst', el).onclick = () => S.installEvt.prompt();
@@ -644,7 +644,7 @@ function setDuty(on) {
   let last = 0;
   S.geoWatch = navigator.geolocation.watchPosition((p) => {
     if (Date.now() - last < 20000) return; last = Date.now();
-    api('/driver/location', { body: { lat: p.coords.latitude, lng: p.coords.longitude } }).catch(() => {});
+    api('/driver/location', { body: { lat: p.coords.latitude, lng: p.coords.longitude } }).catch((e) => toast(e.message, 'err'));
   }, () => toast('Location permission is needed to share your live location.', 'err'), { enableHighAccuracy: true, maximumAge: 15000 });
 }
 async function pDeliveries(el) {
@@ -652,8 +652,8 @@ async function pDeliveries(el) {
   const active = d.deliveries.filter((x) => x.status === 'dispatched'), done = d.deliveries.filter((x) => x.status === 'delivered');
   const duty = !!localStorage.getItem('ob_duty');
   if (duty && !S.geoWatch) setDuty(true);
-  const maps = (a) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(a || '')}`;
-  el.innerHTML = pageTop('My deliveries', `${fmtD(d.date)} · ${active.length} to deliver · ${done.length} delivered`) + `
+  const maps = (a) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent((a || '') + ', Bengaluru')}`;
+  el.innerHTML = pageTop('My deliveries', `${fmtD(d.date)} · ${active.length} to deliver · ${done.length} delivered · Pickup: ${S.meta.kitchen.name}`) + `
     <div class="card mb row between" style="background:${duty ? 'linear-gradient(110deg,#1b9e5a,#26b36b)' : 'var(--bg)'};color:${duty ? '#fff' : 'inherit'}">
       <div><b style="font-size:16px">${duty ? '🟢 On duty – sharing live location' : '⚪ Off duty'}</b><br><span class="small" style="opacity:.85">${duty ? 'Members can see you on the map while their box is out for delivery.' : 'Go on duty to share your location with members.'}${d.location ? ` Last update ${esc(fmtT(d.location.at))}.` : ''}</span></div>
       <button class="btn ${duty ? 'btn-w' : 'btn-o'}" id="duty">${duty ? 'Go off duty' : 'Go on duty'}</button></div>
@@ -672,7 +672,8 @@ async function pDeliveries(el) {
     $$('[data-r]', m).forEach((c) => (c.onclick = () => { m.querySelector('[name=reason]').value = c.dataset.r; }));
     $('#isf', m).onsubmit = async (e) => { e.preventDefault(); try { await api('/driver/issue', { body: { order_id: +b.dataset.issue, reason: e.target.reason.value } }); toast('Member notified by SMS/WhatsApp', 'ok'); m.close(); render(); } catch (er) { toast(er.message, 'err'); } };
   }));
-  every(async () => { const n = await api('/driver/deliveries'); if (n.deliveries.length !== d.deliveries.length) render(); }, 20000);
+  const sig = (x) => x.deliveries.map((y) => y.id + y.status).join();
+  every(async () => { const n = await api('/driver/deliveries'); if (sig(n) !== sig(d)) render(); }, 8000);
 }
 async function pLabels(el) {
   const date = sessionStorage.getItem('kdate') || S.meta.today;
@@ -706,7 +707,7 @@ async function pPricing(el) {
   el.innerHTML = pageTop('Pricing', `All prices in ₹ and include ${p.gst_pct}% GST. Changes apply to new purchases and are audited.`) + `<form id="prf"><div class="grid">
     <div class="card s4"><h3>Monthly plans</h3><label class="f">Dietician Monthly Plan (₹ / month)</label><input class="in" name="dietician" type="number" value="${p.dietician}">
       <label class="f">Hybrid Plan (₹ / month)</label><input class="in" name="hybrid" type="number" value="${p.hybrid}">
-      <label class="f">Lunches per month (Mon–Sat)</label><input class="in" name="meals_per_month" type="number" value="${p.meals_per_month}">
+      <label class="f">Lunches per month (all 7 days)</label><input class="in" name="meals_per_month" type="number" value="${p.meals_per_month}">
       <p class="small muted mt">Effective: dietician ≈ ${inr(Math.round(p.dietician / p.meals_per_month))}/lunch · hybrid ≈ ${inr(Math.round(p.hybrid / p.meals_per_month))}/lunch</p></div>
     <div class="card s8"><h3>Pay-per-meal prices <small>${inr(p.meal_min)} – ${inr(p.meal_max)}</small></h3><div style="max-height:420px;overflow:auto"><table class="tbl"><tr><th>Dish</th><th>Category</th><th style="width:130px">Price ₹</th></tr>
       ${s.items.map((i) => `<tr><td>${esc(i.name)}</td><td class="small muted">${esc(i.category)}</td><td><input class="in" type="number" data-item="${i.id}" value="${i.price}" style="padding:6px 10px"></td></tr>`).join('')}</table></div></div>

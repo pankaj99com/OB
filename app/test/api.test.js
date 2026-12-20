@@ -28,7 +28,7 @@ const login = async (email) => (await call('/auth/login', { body: { email, passw
 const userId = (email) => db.prepare('SELECT id FROM users WHERE email=?').get(email).id;
 const itemId = (name) => db.prepare('SELECT id FROM menu_items WHERE name=?').get(name).id;
 // next delivery day (Mon–Sat) after today in IST
-const tomorrow = () => { let d = new Date(Date.now() + 5.5 * 3600e3 + 864e5); if (d.getUTCDay() === 0) d = new Date(d.getTime() + 864e5); return d.toISOString().slice(0, 10); };
+const tomorrow = () => new Date(Date.now() + 5.5 * 3600e3 + 864e5).toISOString().slice(0, 10);
 
 before(async () => {
   server = app.listen(0); base = `http://127.0.0.1:${server.address().port}`;
@@ -94,12 +94,21 @@ test('QA-04 member cannot order outside the approved menu', async () => {
   assert.match(r.body.error, /Selection blocked/);
 });
 
-test('no deliveries on Sunday', async () => {
+test('meals can be ordered for Sundays', async () => {
   let d = new Date(Date.now() + 5.5 * 3600e3 + 864e5);
   while (d.getUTCDay() !== 0) d = new Date(d.getTime() + 864e5);
   const r = await call('/orders', { token: tok.sneha, body: { item_id: itemId('Quinoa Chickpea Bowl'), date: d.toISOString().slice(0, 10) } });
-  assert.equal(r.status, 400);
-  assert.match(r.body.error, /Monday to Saturday/);
+  assert.equal(r.status, 200);
+});
+
+test('addresses and driver locations are limited to Whitefield & Varthur', async () => {
+  const bad = await call('/me', { token: tok.sneha, method: 'PUT', body: { address: 'DLF Phase 3, Gurugram' } });
+  assert.equal(bad.status, 422);
+  const ok = await call('/me', { token: tok.sneha, method: 'PUT', body: { address: 'Varthur Road, Varthur, Bengaluru' } });
+  assert.equal(ok.status, 200);
+  const far = await call('/driver/location', { token: tok.driver, body: { lat: 28.5, lng: 77.09 } });
+  assert.equal(far.status, 200);
+  assert.equal(far.body.lat, 12.9392, 'outside the area falls back to the Bengaluru kitchen base');
 });
 
 test('pay-per-meal: order waits for payment, is hidden from kitchen, and payment confirms it', async () => {
@@ -138,7 +147,7 @@ test('monthly subscription purchase activates the plan and schedules the whole m
   assert.equal(me.body.plan_model, 'dietician');
   assert.equal(me.body.subscription.status, 'active');
   const n = db.prepare("SELECT COUNT(*) n FROM orders WHERE member_id=? AND status='placed'").get(me.body.id).n;
-  assert.ok(n >= 24 && n <= 27, `about a month of Mon–Sat lunches (got ${n})`);
+  assert.ok(n >= 28 && n <= 31, `about a month of daily lunches (got ${n})`);
   const msgs = await call('/notifications', { token: t });
   const receipt = msgs.body.find((m) => m.event === 'subscription_paid');
   assert.ok(receipt, 'payment receipt sent');
@@ -184,12 +193,12 @@ test('QA-05/QA-07 dispatch assigns a partner + OTP; delivery needs the right box
   const wrongOtp = await call('/kitchen/scan', { token: tok.driver, body: { order_id: o.id, scanned: 'OB-3318-A', stage: 'deliver', otp: '0000' === otp ? '1111' : '0000' } });
   assert.equal(wrongOtp.status, 422);
   assert.equal(db.prepare('SELECT status FROM orders WHERE id=?').get(o.id).status, 'dispatched');
-  const ok = await call('/kitchen/scan', { token: tok.driver, body: { order_id: o.id, scanned: 'OB-3318-A', stage: 'deliver', otp, location: '12.97,77.59' } });
+  const ok = await call('/kitchen/scan', { token: tok.driver, body: { order_id: o.id, scanned: 'OB-3318-A', stage: 'deliver', otp, location: '12.97,77.75' } });
   assert.equal(ok.body.result, 'match');
   const row = db.prepare('SELECT status, status_at, delivered_location FROM orders WHERE id=?').get(o.id);
   assert.equal(row.status, 'delivered');
   assert.ok(row.status_at);
-  assert.equal(row.delivered_location, '12.97,77.59');
+  assert.equal(row.delivered_location, '12.97,77.75');
 });
 
 test('driver app lists only own deliveries and shares live location with the member', async () => {
@@ -197,10 +206,10 @@ test('driver app lists only own deliveries and shares live location with the mem
   assert.ok(d.body.deliveries.length >= 2);
   const d2 = await call('/driver/deliveries', { token: tok.driver2 });
   assert.equal(d2.body.deliveries.length, 0);
-  await call('/driver/location', { token: tok.driver, body: { lat: 28.5, lng: 77.09 } });
+  await call('/driver/location', { token: tok.driver, body: { lat: 12.97, lng: 77.75 } });
   const o = db.prepare("SELECT id FROM orders WHERE code='ORD-1042'").get();
   const v = await call(`/orders/${o.id}`, { token: tok.rahul });
-  assert.equal(v.body.driver.location.lat, 28.5);
+  assert.equal(v.body.driver.location.lat, 12.97);
   const issue = await call('/driver/issue', { token: tok.driver, body: { order_id: o.id, reason: 'Reception closed' } });
   assert.equal(issue.status, 200);
   assert.ok(db.prepare("SELECT id FROM notifications WHERE event='delivery_issue'").get());

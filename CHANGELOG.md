@@ -13,6 +13,15 @@ _Changes not yet released go here._
 - `CHANGELOG.md` and change tracking: `npm run changelog` lists commits not yet recorded here, and `.github/copilot-instructions.md` asks every contributor (and Copilot) to log each change.
 - `GET /changelog.md` endpoint serving this file to the story page.
 
+### Changed
+- The delivery area stays Whitefield and Varthur, Bengaluru, with Bengaluru as the default location: a delivery partner's GPS fix (or door-scan location) outside that area is no longer rejected but replaced by the kitchen base at Isha Misty Green, so maps and records always show Bengaluru.
+- Kitchen location is now Isha Misty Green, Varthur, Bengaluru: it is shown to delivery partners as the pickup point, the demo partner starts there, and any stored partner location outside Whitefield/Varthur (e.g. a stray GPS fix abroad) is reset to it. Rejected GPS updates now show a message to the partner.
+- Service area is now Whitefield and Varthur, Bengaluru only: delivery addresses (sign-up and profile) must be in these areas, delivery-partner GPS outside the area is rejected, and demo members/addresses were moved there.
+- Meals are now available all 7 days, Sundays included: ordering, the date picker and generated monthly plans no longer skip Sunday (monthly plan default is now 30 lunches).
+
+### Fixed
+- Delivery partner app: a box dispatched by the kitchen now always appears under "My Deliveries" (no longer hidden when the order date isn't today) and the list refreshes within about 8 seconds of the dispatch scan.
+
 ## [0.6.0] - 2026-12-19
 _Documentation & mobile access._
 

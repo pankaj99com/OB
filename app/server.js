@@ -65,6 +65,13 @@ function notify(userId, event, body) {
   }
 }
 const rupees = (n) => '₹' + Number(n).toLocaleString('en-IN');
+// Service area: Whitefield & Varthur, Bengaluru
+const AREA = { latMin: 12.89, latMax: 13.03, lngMin: 77.69, lngMax: 77.82 };
+const AREA_MSG = 'We currently deliver only in Whitefield and Varthur, Bengaluru.';
+const inArea = (lat, lng) => lat >= AREA.latMin && lat <= AREA.latMax && lng >= AREA.lngMin && lng <= AREA.lngMax;
+function checkAddress(a) {
+  if (a && !/whitefield|varthur/i.test(String(a))) throw new HttpError(422, `${AREA_MSG} Please enter an address in one of these areas.`);
+}
 const orderLink = (id) => `${I.appUrl()}/#/order/${id}`;
 
 // ---------- subscriptions & payments (Razorpay or demo) ----------
@@ -178,7 +185,6 @@ function createOrder(member, itemId, date, source) {
   if (!item) throw new HttpError(404, 'Menu item not found.');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || date < today()) throw new HttpError(400, 'Choose today or a future date.');
   if (date > addDays(today(), 30)) throw new HttpError(400, 'You can order up to 30 days ahead.');
-  if (new Date(date + 'T00:00:00Z').getUTCDay() === 0) throw new HttpError(400, 'We deliver Monday to Saturday – please pick another day.');
   const a = allowedFor(member, item, rulesFor(member.id));
   if (!a.allowed) throw new HttpError(422, `Selection blocked: ${a.reason}`);
   if (one("SELECT id FROM orders WHERE member_id=? AND date=? AND status<>'cancelled'", member.id, date)) throw new HttpError(409, 'You already have a lunch booked for this date. Cancel it first to swap.');
@@ -198,8 +204,6 @@ function generatePlan(member, days, by) {
   let k = Number(one('SELECT COUNT(*) n FROM orders WHERE member_id=?', member.id).n);
   for (let i = 0; i < days; i++) {
     const d = addDays(today(), i + 1);
-    const dow = new Date(d + 'T00:00:00Z').getUTCDay();
-    if (dow === 0) continue; // no Sunday delivery
     if (one("SELECT id FROM orders WHERE member_id=? AND date=? AND status<>'cancelled'", member.id, d)) continue;
     created.push(createOrder(member, items[k++ % items.length].id, d, 'dietician-plan'));
   }
@@ -230,6 +234,7 @@ app.post('/api/auth/register', json, wrap((req, res) => {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email)) throw new HttpError(400, 'Enter a valid email.');
   if (String(b.password).length < 6) throw new HttpError(400, 'Password must be at least 6 characters.');
   if (!b.consent) throw new HttpError(400, 'Consent to process health data is required to create an account.');
+  checkAddress(b.address);
   if (one('SELECT id FROM users WHERE email=?', b.email.toLowerCase())) throw new HttpError(409, 'An account with this email already exists.');
   const conditions = (Array.isArray(b.conditions) ? b.conditions : []).filter((c) => D.CONDITIONS.includes(c));
   let code; do { code = `OB-${crypto.randomInt(1000, 9999)}`; } while (one('SELECT id FROM users WHERE member_code=?', code));
@@ -261,6 +266,7 @@ app.get('/api/me', auth(), (req, res) => res.json(publicUser(req.user)));
 app.put('/api/me', auth(), json, wrap((req, res) => {
   const b = req.body || {};
   const flag = (v) => (v === undefined ? null : v ? 1 : 0);
+  checkAddress(b.address);
   run('UPDATE users SET phone=COALESCE(?,phone), address=COALESCE(?,address), allergies=COALESCE(?,allergies), notify_sms=COALESCE(?,notify_sms), notify_whatsapp=COALESCE(?,notify_whatsapp) WHERE id=?',
     b.phone ?? null, b.address ?? null, b.allergies ?? null, flag(b.notify_sms), flag(b.notify_whatsapp), req.user.id);
   audit(req.user, 'PROFILE_UPDATE', 'user', req.user.id, b);
@@ -271,7 +277,7 @@ const pricing = () => {
   return { dietician: Number(D.getSetting('price_dietician_month')), hybrid: Number(D.getSetting('price_hybrid_month')),
     meals_per_month: Number(D.getSetting('meals_per_month')), gst_pct: Number(D.getSetting('gst_pct')), meal_min: r.mn, meal_max: r.mx };
 };
-app.get('/api/meta', (req, res) => res.json({ categories: D.CATEGORIES, conditions: D.CONDITIONS, today: today(), pricing: pricing(), integrations: I.status() }));
+app.get('/api/meta', (req, res) => res.json({ categories: D.CATEGORIES, conditions: D.CONDITIONS, today: today(), kitchen: D.KITCHEN, pricing: pricing(), integrations: I.status() }));
 // Project change history for the story page (/story); lives at the repository root.
 app.get('/changelog.md', (req, res) => {
   const file = path.join(__dirname, '..', 'CHANGELOG.md');
@@ -575,7 +581,9 @@ app.post('/api/kitchen/batches/:id/video', auth('kitchen'), express.raw({ type: 
 
 const NEXT = { pack: ['qa_passed', 'packed'], dispatch: ['packed', 'dispatched'], deliver: ['dispatched', 'delivered'] };
 app.post('/api/kitchen/scan', auth('kitchen', 'driver'), json, wrap((req, res) => {
-  const { order_id, stage, location } = req.body || {};
+  const { order_id, stage } = req.body || {};
+  let location = (req.body || {}).location;
+  if (location) { const [la, ln] = String(location).split(',').map(Number); if (!inArea(la, ln)) location = `${D.KITCHEN.lat},${D.KITCHEN.lng}`; }
   const scanned = String(req.body.scanned || '').trim().toUpperCase();
   const o = one('SELECT o.*, u.member_code, u.name member_name, i.name item_name FROM orders o JOIN users u ON u.id=o.member_id JOIN menu_items i ON i.id=o.item_id WHERE o.id=?', order_id);
   if (!o) throw new HttpError(404, 'Order not found.');
@@ -622,16 +630,17 @@ app.get('/api/drivers', auth('kitchen', 'admin'), (req, res) => {
 app.get('/api/driver/deliveries', auth('driver'), (req, res) => {
   const date = req.query.date || today();
   const rows = all(`SELECT o.id,o.code,o.box_code,o.status,o.status_at,o.delivered_location,u.name member,u.phone,u.address,u.member_code,i.name item_name,i.image
-    FROM orders o JOIN users u ON u.id=o.member_id JOIN menu_items i ON i.id=o.item_id WHERE o.driver_id=? AND o.date=? AND o.status IN ('dispatched','delivered')
+    FROM orders o JOIN users u ON u.id=o.member_id JOIN menu_items i ON i.id=o.item_id     WHERE o.driver_id=? AND (o.status='dispatched' OR (o.date=? AND o.status='delivered'))
     ORDER BY o.status='delivered', o.code`, req.user.id, date);
   rows.forEach((r) => { r.issues = all("SELECT scanned reason, at FROM scans WHERE order_id=? AND stage='attempt' ORDER BY id", r.id); });
   res.json({ date, deliveries: rows, location: one('SELECT lat,lng,at FROM driver_locations WHERE driver_id=?', req.user.id) || null });
 });
 app.post('/api/driver/location', auth('driver'), json, wrap((req, res) => {
-  const lat = Number(req.body.lat), lng = Number(req.body.lng);
-  if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180)) throw new HttpError(400, 'Invalid location.');
+  let lat = Number(req.body.lat), lng = Number(req.body.lng);
+  // Anything outside Whitefield/Varthur (or invalid) falls back to the Bengaluru kitchen base.
+  if (!inArea(lat, lng)) { lat = D.KITCHEN.lat; lng = D.KITCHEN.lng; }
   run('INSERT OR REPLACE INTO driver_locations VALUES(?,?,?,?)', req.user.id, lat, lng, nowIST());
-  res.json({ ok: true });
+  res.json({ ok: true, lat, lng });
 }));
 app.post('/api/driver/issue', auth('driver'), json, wrap((req, res) => {
   const o = one("SELECT * FROM orders WHERE id=? AND driver_id=? AND status='dispatched'", req.body.order_id, req.user.id);
